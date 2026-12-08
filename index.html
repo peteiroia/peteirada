@@ -17,7 +17,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>window.PETEIRADA_FIREBASE = {"apiKey":"AIzaSyC4NSC0OmccfTWYhtx0CA1hTLd-nA58FU4","authDomain":"peteirada.firebaseapp.com","projectId":"peteirada","storageBucket":"peteirada.firebasestorage.app","messagingSenderId":"69304947720","appId":"1:69304947720:web:69d54c0917199898cb2dbd"};</script>
-<script>(function(){ var BUILD="20261107105919";
+<script>(function(){ var BUILD="20261208201530";
   function check(){ try{ fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){ return r.ok?r.text():""; }).then(function(v){ v=(v||"").trim(); if(!v||v===BUILD) return; var u=new URL(location.href); if(u.searchParams.get("v")===v) return; u.searchParams.set("v",v); location.replace(u.toString()); }).catch(function(){}); }catch(e){} }
   check(); document.addEventListener("visibilitychange",function(){ if(document.visibilityState==="visible") check(); });
 })();</script>
@@ -116,24 +116,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 @media (prefers-reduced-motion:no-preference){.neon{animation:neonOn 1.6s ease-out 1, neonHum 7s 2s infinite}}
 @keyframes neonOn{0%{opacity:.15}8%{opacity:1}12%{opacity:.3}18%{opacity:1}24%{opacity:.5}30%,100%{opacity:1}}
 @keyframes neonHum{0%,92%,100%{opacity:1}93%{opacity:.72}94%{opacity:1}96%{opacity:.85}}
-.test29{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 12px;width:100%;padding:14px 18px;border-radius:14px;border:2px solid var(--flame-warm);
-  background:repeating-linear-gradient(-45deg, rgba(243,200,107,.16) 0 14px, rgba(243,200,107,.04) 14px 28px), rgba(0,0,0,.25);color:var(--flame-warm);font:inherit;cursor:pointer;text-align:center}
-.test29 .t-main{font:800 clamp(1.3rem,6vw,1.8rem)/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#fff3cf;text-shadow:0 0 10px rgba(255,200,80,.8)}
-.test29 .t-sub{font-size:.82rem;font-weight:600;letter-spacing:.06em;color:var(--flame-warm)}
-.test29:hover{background-color:rgba(243,200,107,.12)}
-.test29 .dot{width:12px;height:12px;border-radius:50%;background:#ff4d3d;box-shadow:0 0 10px #ff4d3d}
-@media (prefers-reduced-motion:no-preference){
-  .test29{animation:banner 1.4s ease-in-out infinite}
-  .test29 .dot{animation:blink 1s steps(2) infinite}
-}
 @keyframes banner{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(243,200,107,.0)}50%{transform:scale(1.03);box-shadow:0 0 28px 2px rgba(243,200,107,.45)}}
 @keyframes blink{50%{opacity:.15}}
-.aviso{display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:14px;background:repeating-linear-gradient(-45deg, rgba(255,214,110,.12) 0 12px, rgba(0,0,0,0) 12px 24px), rgba(0,0,0,.35);border:1.5px solid var(--flame-warm);max-width:560px}
-.aviso h3{color:var(--flame-warm);font-size:.8rem;letter-spacing:.2em}
-.aviso .big{font-family:var(--display);font-size:1.5rem;color:#fff3cf;line-height:1.2;margin:0}
-.aviso p{margin:0;color:var(--night-ink);font-size:.95rem}
-.aviso .count{font-variant-numeric:tabular-nums;color:var(--flame-warm);font-weight:700}
-.aviso .fine{font-size:.8rem;color:var(--night-muted)}
 .lights{height:34px;position:relative}
 .lights::before{content:"";position:absolute;inset:0;
   background:
@@ -457,41 +441,6 @@ body.guest .guest-only{display:flex}
 .arow small{display:block;color:var(--muted);font-size:.84rem}
 .arow .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
 .arow .tags span{font-size:.75rem;padding:2px 8px;border-radius:999px;background:var(--gold-soft);color:var(--gold);font-weight:600}
-.pick-p{flex:none;width:150px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:500 .9rem var(--body)}
-@media (max-width:420px){.pick-p{width:118px}}
-.pdot{display:inline-block;width:11px;height:11px;box-shadow:0 0 0 1px rgba(0,0,0,.12);border-radius:50%;margin:0 4px 0 2px;vertical-align:middle}
-.quiz{position:fixed;inset:0;z-index:30;overflow-y:auto;background:radial-gradient(80% 60% at 50% 0%, #2c2412, var(--night) 60%);color:var(--night-ink);
-  padding-block:calc(20px + env(safe-area-inset-top, 0px)) calc(30px + env(safe-area-inset-bottom, 0px));padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
-.quiz-in{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
-.quiz-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.quiz-top .eyebrow{color:var(--flame-warm)}
-.quiz-close{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;font-size:1.1rem;cursor:pointer}
-.qbar{height:6px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden}.qbar i{display:block;height:100%;background:var(--flame-warm);transition:width .25s}
-.qq{font-family:var(--display);font-size:clamp(1.35rem,5vw,1.8rem);line-height:1.25;color:#fff3cf;margin:0}
-.qopts{display:flex;flex-direction:column;gap:10px}
-.qopt{text-align:left;padding:14px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:var(--night-ink);font:500 1rem/1.4 var(--body);cursor:pointer}
-.qopt:hover{border-color:var(--flame-warm);background:rgba(243,200,107,.08)}
-.qopt[aria-pressed="true"]{border-color:var(--flame-warm);background:rgba(243,200,107,.18)}
-.qnav{display:flex;justify-content:space-between;gap:10px}
-.qnav .btn{background:transparent;color:var(--night-ink);border-color:rgba(255,255,255,.3)}
-.qres{display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center}
-.qres .seal{width:110px;height:110px;border-radius:50%;box-shadow:0 0 0 6px rgba(255,255,255,.1),0 0 40px rgba(243,200,107,.35)}
-.qres h3{font-family:var(--display);font-size:2rem;letter-spacing:0;text-transform:none;color:#fff3cf}
-.qbars{width:100%;display:flex;flex-direction:column;gap:8px;text-align:left}
-.qbars div{display:grid;grid-template-columns:120px minmax(0,1fr) 40px;gap:10px;align-items:center;font-size:.88rem}
-.qbars .tr{height:10px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden}.qbars .tr i{display:block;height:100%}
-.qres .btn{background:var(--flame-warm);border-color:var(--flame-warm);color:var(--night)}
-.qres .btn.ghost{background:transparent;color:var(--night-ink);border-color:rgba(255,255,255,.3)}
-.qfine{font-size:.8rem;color:var(--night-muted);margin:0}
-.votebox,.teststats{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
-.vopts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-@media (max-width:420px){.vopts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.vopt{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 .92rem var(--body);cursor:pointer;text-align:left}
-.vopt i{width:14px;height:14px;border-radius:50%;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
-.vopt[aria-pressed="true"]{border-color:var(--pimenton);box-shadow:inset 0 0 0 1px var(--pimenton)}
-.vopt:disabled{opacity:.55;cursor:default}
-.qbars.light div{grid-template-columns:150px minmax(0,1fr) 64px}
-.qbars.light .tr{background:var(--line)}
 .super-only{display:none!important}
 body.super .super-only{display:flex!important}
 .sec-off{display:none!important}
@@ -521,10 +470,6 @@ body.super .super-only{display:flex!important}
 .chatform input,.chatform textarea{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:500 1rem var(--body);min-width:0;resize:vertical}
 .chatform .btn{justify-self:start}
 .ok-msg{color:var(--pine);font-weight:600;margin:0}
-.hemi{display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:16px;background:radial-gradient(90% 80% at 50% 100%, var(--gold-soft), var(--surface));border:1px solid var(--line)}
-.hemi svg{width:100%;height:auto;max-width:100%;display:block}
-.hemi .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
-.hemi .legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:middle}
 .snow{position:absolute;inset:0;pointer-events:none;z-index:0}
 .hero-photo,.hero-in{z-index:1}
 .sound{position:fixed;right:calc(14px + env(safe-area-inset-right, 0px));bottom:calc(14px + env(safe-area-inset-bottom, 0px));z-index:20;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;border:1px solid rgba(255,224,138,.6);background:rgba(21,19,31,.92);color:#ffe7a0;font:600 .85rem var(--body);cursor:pointer;box-shadow:0 8px 24px -10px rgba(0,0,0,.6)}
@@ -638,7 +583,7 @@ footer{font-size:.85rem;color:var(--muted)}
     <div class="totals" id="rsvpTotals"></div>
     <form class="rform" id="rsvpForm">
       <label class="lb" for="rName">Tu nombre</label>
-      <input type="text" id="rName" maxlength="40" placeholder="Ej. Pedro Sánchez" autocomplete="given-name" required>
+      <input type="text" id="rName" maxlength="40" placeholder="Ej. Manolo" autocomplete="given-name" required>
       <span class="lb">¿Quién más viene contigo?</span>
       <div class="names" id="rNames"></div>
       <button type="button" class="btn ghost small" id="rAdd" style="align-self:flex-start">+ Añadir persona</button>
@@ -711,7 +656,7 @@ footer{font-size:.85rem;color:var(--muted)}
     <p class="lede">¿Se te ocurre algo para la Peteirada? Pon tu nombre y escríbelo aquí. Lo ve todo el mundo y se queda guardado; desliza hacia arriba para leer los anteriores.</p>
     <div class="msgs" id="chatList" aria-live="polite"></div>
     <form class="chatform" id="chatForm">
-      <input type="text" id="chatName" maxlength="30" placeholder="Tu nombre, ej. Pedro Sánchez" aria-label="Tu nombre" autocomplete="given-name" required>
+      <input type="text" id="chatName" maxlength="30" placeholder="Tu nombre" aria-label="Tu nombre" autocomplete="given-name" required>
       <textarea id="chatText" maxlength="300" rows="2" placeholder="Tu sugerencia…" aria-label="Tu sugerencia" required></textarea>
       <button type="submit" class="btn keep">Enviar</button>
     </form>
@@ -1113,7 +1058,7 @@ const TASKS = [
 ];
 const DEFAULT_VIDEOS = {huevos:"https://youtube.com/shorts/DTqcpBCSxhk", croissant:"https://youtube.com/shorts/bfxTcfU_-xc", hojaldre:"https://youtube.com/shorts/exZhUA5spTQ", chorizos:"https://youtube.com/shorts/mZlsV7bUdTM", caldeiro:"https://youtube.com/shorts/00YJFwrSce8", quesos:"https://youtube.com/shorts/FJOLBfS40XA", fruta:"https://youtube.com/shorts/V0QfQA9ARec", larpeira:"https://youtube.com/shorts/NLHTdjjd_1c", postres:"https://youtube.com/shorts/aUJ4lfXpd60", cafe:"https://youtube.com/shorts/MdLuZb3gj9Y", queimada:"https://youtube.com/shorts/N3cO80UNoV8"};
 const LS = "peteirada-2026-v3";
-const SHARED = ["videos","base","wineGoal","show","welcome","autoGuests","testUrl","rsvpManual","guests","sel","done","stock","ov","custom","fruits","drinks","menaje","people","who","enc","encDone","mob","eq","eqCustom","tasks","taskCustom","pinHash"];
+const SHARED = ["chatHidden","videos","base","wineGoal","show","welcome","autoGuests","testUrl","rsvpManual","guests","sel","done","stock","ov","custom","fruits","drinks","menaje","people","who","enc","encDone","mob","eq","eqCustom","tasks","taskCustom","pinHash"];
 let state = {guests:50, sel:DISHES.map(d=>d.id), done:[], stock:{}, ov:{}, custom:{},
   fruits:["pina","fresa","uva","kiwi","mandarina"],
   drinks:Object.fromEntries(DRINKS.map(d=>[d.k,{on:!d.off,pp:d.pp}])),
@@ -1126,7 +1071,7 @@ function normalize(){
   MENAJE.forEach(m=>{ if(!state.menaje[m.k]) state.menaje[m.k]={on:true,pp:m.pp}; });
   state.people=state.people||[]; state.who=state.who||{}; state.enc=state.enc||{}; state.encDone=state.encDone||[];
   state.mob=Object.assign({plazasMesa:8,bancos:0,plazasBanco:4,mesas:10}, state.mob||{}); if(!state.mob.mesas||state.mob.mesas===8) state.mob.mesas=10;
-  state.eq=state.eq||{}; state.eqCustom=state.eqCustom||[]; state.tasks=state.tasks||{}; state.taskCustom=state.taskCustom||[]; state.rsvpManual=state.rsvpManual||[]; state.testUrl=state.testUrl||""; state.show=state.show||{}; state.wineGoal=state.wineGoal||{}; state.videos=Object.assign({}, DEFAULT_VIDEOS, state.videos||{}); state.welcome=state.welcome||""; if(state.autoGuests===undefined) state.autoGuests=true; state.pinHash=state.pinHash||"c0b0d62c0e3ce4cd9efebf0b440ac96cd505def49f02e4437455fb3048aa7738";
+  state.eq=state.eq||{}; state.eqCustom=state.eqCustom||[]; state.tasks=state.tasks||{}; state.taskCustom=state.taskCustom||[]; state.rsvpManual=state.rsvpManual||[]; state.testUrl=state.testUrl||""; state.show=state.show||{}; state.wineGoal=state.wineGoal||{}; state.chatHidden=state.chatHidden||[]; state.videos=Object.assign({}, DEFAULT_VIDEOS, state.videos||{}); state.welcome=state.welcome||""; if(state.autoGuests===undefined) state.autoGuests=true; state.pinHash=state.pinHash||"c0b0d62c0e3ce4cd9efebf0b440ac96cd505def49f02e4437455fb3048aa7738";
 }
 normalize();
 let me = ""; try{ me = localStorage.getItem("peteirada-me")||""; }catch(e){}
@@ -1166,9 +1111,7 @@ document.addEventListener("focusout", ()=>{ setTimeout(()=>{ if(deferred && !(do
       POLLS.forEach(p=>{ if(!PSTATS["_sub_"+p.id]){ PSTATS["_sub_"+p.id]=true; db.doc("pollstats/"+p.id).onSnapshot(sn=>{ PSTATS[p.id]=sn.exists?sn.data():{}; renderPolls(); }, ()=>{}); } }); renderPolls(); }, ()=>{});
   db.collection("chat").onSnapshot(q=>{ const all=[]; q.docs.forEach(d=>{ const ms=(d.data()||{}).msgs||[]; ms.forEach(m=>all.push(Object.assign({uid:d.id},m))); if(d.id===UID) myChat=ms.map(({nombre,texto,t})=>({nombre,texto,t})); });
       CHAT=all.sort((a,b)=>(a.t||0)-(b.t||0)); renderChat(); }, ()=>{});
-  db.doc("stats/votes").onSnapshot(sn=>{ VOTES = sn.exists ? sn.data() : {}; renderHemi(); }, ()=>{});
-  db.doc("stats/test").onSnapshot(sn=>{ TESTS = sn.exists ? sn.data() : {}; renderTestStats(); }, ()=>{});
-  if(UID){ try{ const v=await db.doc("users/"+UID+"/vote").get(); if(v.exists) myVote=(v.data()||{}).party||""; const tt=await db.doc("users/"+UID+"/test").get(); if(tt.exists) myTest=(tt.data()||{}).cat||""; const mp=await db.doc("users/"+UID+"/polls").get(); if(mp.exists) myPolls=Object.assign({}, mp.data()); }catch(e){} renderHemi(); }
+  if(UID){ try{ const mp=await db.doc("users/"+UID+"/polls").get(); if(mp.exists) myPolls=Object.assign({}, mp.data()); }catch(e){} }
   db.collection("rsvp").onSnapshot(q=>{ rsvpRemote = q.docs.map(d=>Object.assign({id:d.id}, d.data())); const mine = UID ? q.docs.find(d=>d.id===UID) : null;
       myDoc = mine ? mine.data() : null;
       if(myDoc && !rsvpDirty){ const ps=myDoc.personas||[]; draft={nombre:ps[0]||"", personas:ps.slice(1), mesas:myDoc.mesas||0, sillas:myDoc.sillas||0, bancos:myDoc.bancos||0, tinto:myDoc.tinto||0, blanco:myDoc.blanco||0}; }
@@ -1190,19 +1133,12 @@ document.addEventListener("focusout", ()=>{ setTimeout(()=>{ if(deferred && !(do
 // ===== Apúntate (cada cuenta guarda su inscripción) =====
 let DB=null, UID=null, rsvpRemote=[], rsvpCanWrite=false, myDoc=null, rsvpDirty=false;
 let draft={nombre:"", personas:[], mesas:0, sillas:0, bancos:0, tinto:0, blanco:0};
-const GAL_CSS="linear-gradient(135deg,#fff 0 36%,#5aa9df 36% 64%,#fff 64%)";
-const PARTIES=[];
-const TEST_CATS=[];
-const pColor=k=>(PARTIES.find(p=>p.k===k)||{}).c||"";
-const pFill=k=>{ const p=PARTIES.find(x=>x.k===k); return p?(p.fill||p.c):"#a87a22"; };
-const pOpts=v=>`<option value=""></option>`+PARTIES.map(p=>`<option value="${p.k}" ${p.k===v?"selected":""}>${p.n}</option>`).join("");
 function allRsvps(){ return rsvpRemote.map(r=>Object.assign({remote:true},r)).concat((state.rsvpManual||[]).map(r=>Object.assign({manual:true},r))); }
 function rsvpTotals(){ const t={personas:0,mesas:0,sillas:0,bancos:0,tinto:0,blanco:0,fams:0}; allRsvps().forEach(r=>{ t.fams++; t.personas+=(r.personas||[]).length; t.mesas+=+r.mesas||0; t.sillas+=+r.sillas||0; t.bancos+=+r.bancos||0; t.tinto+=+r.tinto||0; t.blanco+=+r.blanco||0; }); t.asientos=t.sillas+4*t.bancos; return t; }
 function wineGoal(k){ const v=Math.round(num((state.wineGoal||{})[k]||0)); return v>0?v:null; }
 function aportado(k){ const t=rsvpTotals(); return k==="mb_mesa"?t.mesas:k==="mb_asiento"?t.asientos:k==="dr_tinto"?t.tinto:k==="dr_branco"?t.blanco:0; }
 function cleanNames(arr){ return arr.map(n=>String(n||"").trim().slice(0,30)).filter(Boolean).slice(0,30); }
 function renderRsvp(){
-  try{ renderHemi(); }catch(e){}
   const t=rsvpTotals(); const objM=Math.min(10,Math.max(1,Math.round(state.mob.mesas||10))); const needSeats=Math.max(t.personas, 1);
   const tile=(val,label,goal,cls)=>{ const pct=goal?Math.min(100,Math.round(val*100/goal)):100; const short=goal&&val<goal; return `<div class="tot${short?" short":""}${goal&&!short?" done":""}${cls?" "+cls:""}"><b>${val}${goal?" / "+goal:""}</b><span>${label}</span>${goal?`<div class="bar"><i style="width:${pct}%"></i></div>`:""}${goal&&!short?`<span class="goal">✓ ¡Objetivo cumplido!</span>`:""}</div>`; };
   document.getElementById("rsvpTotals").innerHTML = tile(t.personas,"personas apuntadas") + tile(t.mesas,"mesas plegables") + tile(t.asientos,"asientos");
@@ -1228,69 +1164,13 @@ function readDraft(){ draft.nombre=document.getElementById("rName").value.trim()
   draft.mesas=Math.round(num(document.getElementById("rMesas").value)); draft.sillas=Math.round(num(document.getElementById("rSillas").value)); draft.bancos=Math.round(num(document.getElementById("rBancos").value)); draft.tinto=Math.round(num(document.getElementById("rTinto").value)); draft.blanco=Math.round(num(document.getElementById("rBlanco").value)); }
 function rsvpText(){ readDraft(); const pr=[draft.nombre].concat(draft.personas).map((n,i)=>[String(n||"").trim(), ""]).filter(p=>p[0]); const ps=pr.map(p=>p[0]);
   return "Peteirada Navideña · sábado 19 de diciembre\nNos apuntamos "+ps.length+": "+ps.join(", ")+(draft.mesas||draft.sillas||draft.bancos||draft.tinto||draft.blanco?"\nPodemos traer: "+[draft.mesas?draft.mesas+" mesas":"",draft.sillas?draft.sillas+" sillas":"",draft.bancos?draft.bancos+" bancos":"",draft.tinto?draft.tinto+" botellas de tinto":"",draft.blanco?draft.blanco+" botellas de blanco":""].filter(Boolean).join(", "):""); }
-let VOTES={}, TESTS={}, myVote="", myTest="", voteBusy=false;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function bump(path, delta){
   const inc={}; Object.keys(delta).forEach(k=>{ inc[k]= DB.increment ? DB.increment(delta[k]) : delta[k]; });
   try{ await DB.doc(path).update(inc); return true; }catch(e){ return false; }
 }
-function renderVote(){
-  const box=document.getElementById("vOpts"); if(!box) return;
-  const can = !!(DB && UID);
-  box.innerHTML = PARTIES.map(p=>`<button type="button" class="vopt keep" data-vote="${p.k}" aria-pressed="${myVote===p.k}" ${(!can||voteBusy)?"disabled":""}><i style="background:${p.c}"></i>${esc(p.n)}</button>`).join("");
-  const m=document.getElementById("vMsg");
-  if(!can) m.textContent="Para votar hay que abrir la web con tu cuenta de Claude y con permiso para participar. El voto es anónimo: nadie ve quién vota qué.";
-  else if(voteBusy) m.textContent="Contando tu voto…";
-  else m.textContent = myVote ? `Ya has votado (solo tú ves cuál). Puedes cambiar tu voto tocando otro partido.` : "Toca un partido para votar. Nadie, ni el comité, puede ver quién vota qué.";
-}
-async function castVote(k){
-  if(!(DB&&UID) || voteBusy || k===myVote) return;
-  voteBusy=true; renderVote();
-  const delta={}; delta[k]=1; if(myVote) delta[myVote]=-1;
-  try{ const ok=await bump("stats/votes", delta); if(ok){ await DB.doc("users/"+UID+"/vote").set({party:k}); myVote=k; } else document.getElementById("vMsg").textContent="Hay mucha gente votando a la vez, prueba otra vez en un momento."; }
-  catch(e){ document.getElementById("vMsg").textContent="No se pudo registrar el voto desde aquí."; }
-  voteBusy=false; renderHemi();
-}
-async function recordTest(k){
-  const msg=()=>document.getElementById("qRecMsg");
-  if(!(DB&&UID)){ setTimeout(()=>{ const m=msg(); if(m) m.textContent="Este resultado no se ha podido sumar a la estadística (hace falta entrar con cuenta de Claude)."; },0); return; }
-  if(k===myTest) return;
-  const delta={}; delta[k]=1; if(myTest) delta[myTest]=-1;
-  try{ const ok=await bump("stats/test", delta); if(ok){ await DB.doc("users/"+UID+"/test").set({cat:k}); myTest=k; } }catch(e){ const m=msg(); if(m) m.textContent="No se pudo sumar a la estadística."; }
-}
-function renderTestStats(){ if(!document.getElementById("tsTotal")) return;
-  const tot=TEST_CATS.reduce((a,c)=>a+Math.max(0,+(TESTS[c.k]||0)),0);
-  document.getElementById("tsTotal").textContent = tot ? `${tot} ${tot===1?"persona ha hecho":"personas han hecho"} el test. Resultados anónimos:` : "Todavía nadie ha hecho el test. Sé el primero.";
-  document.getElementById("tsBars").innerHTML = TEST_CATS.map(c=>{ const n=Math.max(0,+(TESTS[c.k]||0)); const pct=tot?Math.round(n*100/tot):0;
-    return `<div><span>${esc(c.n)}</span><span class="tr"><i style="width:${pct}%;background:${c.bar||c.c}"></i></span><span>${n} · ${pct}%</span></div>`; }).join("");
-}
-function renderHemi(){
-  const box=document.getElementById("hemiSvg"); if(!box) return;
-  const N=60;
-  const order=PARTIES.map(p=>p.k); const counts={}; order.forEach(k=>counts[k]=Math.max(0,+(VOTES[k]||0)));
-  const seatsCol=[]; order.forEach(k=>{ for(let i=0;i<counts[k];i++) seatsCol.push(k); });
-  const filled=Math.min(N,seatsCol.length);
-  const W=640,H=360,cx=W/2,cy=330, rows=5, r0=125, r1=290;
-  const radii=[...Array(rows)].map((_,i)=>r0+(r1-r0)*i/(rows-1)); const sum=radii.reduce((x,y)=>x+y,0);
-  const cnt=radii.map(r=>Math.max(1,Math.round(N*r/sum))); cnt[rows-1]+=N-cnt.reduce((x,y)=>x+y,0);
-  const seats=[]; radii.forEach((r,i)=>{ const n=cnt[i]; for(let j=0;j<n;j++){ const a=Math.PI*(j/(n-1)); seats.push({x:cx-r*Math.cos(a), y:cy-r*Math.sin(a), a}); } });
-  seats.sort((p,q)=>p.a-q.a || q.y-p.y);
-  const rad=13, tIn=r0-36, tOut=r1+24;
-  const arc=r=>`M ${cx-r} ${cy} A ${r} ${r} 0 0 1 ${cx+r} ${cy}`;
-  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Hemiciclo de 60 asientos con ${filled} ocupados"><defs><pattern id="gal" patternUnits="objectBoundingBox" patternContentUnits="objectBoundingBox" width="1" height="1"><rect width="1" height="1" fill="#fff"/><path d="M0 .22 L0 0 L.22 0 L1 .78 L1 1 L.78 1 Z" fill="#5aa9df"/></pattern></defs>
-    <path d="${arc(tOut)} L ${cx+tIn} ${cy} A ${tIn} ${tIn} 0 0 0 ${cx-tIn} ${cy} Z" fill="#c89b5e" fill-opacity=".16" stroke="#a87a22" stroke-width="2"/>
-    ${seats.map((p,i)=>i<filled?`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${rad}" fill="${pFill(seatsCol[i])}"${seatsCol[i]==="bng"?' stroke="#5aa9df" stroke-width="1.5"':""}/>`:`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${rad-1.5}" fill="none" stroke="#a87a22" stroke-width="1.5" stroke-opacity=".7"/>`).join("")}
-    <g transform="translate(${cx-14} ${cy-84}) scale(.28)"><path d="M48 56 L48 92 C48 118 14 128 14 160 L14 282 Q14 293 25 293 L95 293 Q106 293 106 282 L106 160 C106 128 72 118 72 92 L72 56 Z" fill="#5a1824" stroke="#a87a22" stroke-width="5"/><rect x="45" y="6" width="30" height="50" rx="5" fill="#141217"/><rect x="19" y="178" width="82" height="76" rx="3" fill="#f6f2ea"/></g>
-    <text x="${cx}" y="${cy+22}" text-anchor="middle" font-family="Figtree, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="3" fill="#a87a22">PRESIDENCIA</text>
-  </svg>`;
-  const top=PARTIES.map(p=>({p, n:counts[p.k]})).sort((x,y)=>y.n-x.n)[0];
-  const verdict = top && top.n>=31 ? `¡${top.p.n} tiene mayoría absoluta! (${top.n} de 60)` : filled ? "Nadie tiene mayoría absoluta (31): habrá que pactar el menú." : "Mayoría absoluta: 31 escaños. De momento no ha votado nadie.";
-  document.getElementById("hemiLegend").innerHTML = PARTIES.map(p=>`<span><i style="background:${p.c}"></i>${esc(p.n)}: ${counts[p.k]}</span>`).join("") + `<span><i style="background:transparent;border:1.5px solid var(--gold)"></i>Libres: ${N-filled}</span>`;
-  renderVote();
-  document.getElementById("hemiCount").textContent = verdict;
-}
 const F = () => state.guests/BASE;
-const EJ = ["Santiago Abascal","Irene Montero","Ada Colau","Pedro Sánchez","Alberto Núñez Feijóo"];
+const EJ = ["Tía Carmen","Primo Xan","Abuela Rosa","Tío Manolo","Prima Uxía"];
 const EMBED = typeof window.PETEIRADA_FIREBASE!=="undefined";
 function ytInfo(u){ if(!u) return null; const m=String(u).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/))([A-Za-z0-9_-]{11})/); return m?{id:m[1], short:/\/shorts\//.test(u)}:null; }
 const RB = () => Math.max(1, Math.round(num(state.base)||BASE));
@@ -1594,8 +1474,8 @@ function applyRO(){
   document.querySelectorAll("#recipes input,#recipes select,#recipes button,#drinks input,#menaje input,.mobset input,#list input,#list select,#encList input,.controls .stepper button,.controls .stepper input,#autoG,#baseN,#chips button,#selAll,#selNone,#reset,#equip input,#equip button,#addEq input,#addEq select,#addEq button,#planning input,#planning button,#addTask input,#addTask button,#pinSet input,#pinSet button,.bottles input").forEach(e=>{ if(!e.classList.contains("keep")) e.disabled=true; });
 }
 function syncGuests(){ if(state.autoGuests===false) return false; const n=Math.min(60,rsvpTotals().personas); if(n>=4 && n!==state.guests){ state.guests=n; return true; } return false; }
-function renderAll(){ syncGuests(); try{ renderChat(); }catch(e){} renderSuper(); renderPolls(); renderHemi(); renderTestStats(); renderTest(); renderRsvp(); renderTop(); renderTeam(); renderRecipes(); renderDrinks(); renderMenaje(); renderMob(); renderEquip(); renderPlanning(); renderEnc(); renderList(); renderMode(); applyRO(); }
-function refreshNumbers(){ renderHemi(); renderRsvp(); renderTop(); renderDrinks(); renderMenaje(); renderMob(); renderEquip(); renderPlanning(); renderList(); renderMine(); applyRO();
+function renderAll(){ syncGuests(); try{ renderChat(); }catch(e){} renderSuper(); renderPolls(); renderTest(); renderRsvp(); renderTop(); renderTeam(); renderRecipes(); renderDrinks(); renderMenaje(); renderMob(); renderEquip(); renderPlanning(); renderEnc(); renderList(); renderMode(); applyRO(); }
+function refreshNumbers(){ renderRsvp(); renderTop(); renderDrinks(); renderMenaje(); renderMob(); renderEquip(); renderPlanning(); renderList(); renderMine(); applyRO();
   // actualizar solo las cifras de las recetas sin perder el foco
   DISHES.filter(d=>state.sel.includes(d.id)).forEach(d=>ings(d).forEach(i=>{ const inp=document.getElementById(`q-${d.id}-${i.k}`); if(inp){ const q=inp.closest(".row").querySelector(".qn"); q.textContent = i.off?"—":fmtNeed(scaled(i),i.u); q.dataset.l="Para "+state.guests+":"; } }));
   document.querySelectorAll(".tbl-head span:nth-child(3)").forEach(s=>s.textContent="Para "+state.guests);
@@ -1760,7 +1640,6 @@ document.getElementById("rManual").addEventListener("submit", e=>{ e.preventDefa
   ["rmName","rmMesas","rmSillas","rmBancos","rmTinto","rmBlanco"].forEach(id=>document.getElementById(id).value=""); syncGuests(); save(); renderAll(); });
 document.getElementById("rUseGuests").onclick=()=>{ const t=rsvpTotals(); if(t.personas>=4){ state.autoGuests=true; setGuests(t.personas, true); flash("Invitados ajustados a "+t.personas); } };
 function renderTest(){}
-(document.getElementById("hemiSvg")||document.createElement("div")).addEventListener("click", e=>{ const b=e.target.closest("[data-vote]"); if(b) castVote(b.dataset.vote); });
 document.getElementById("selAll").onclick=()=>{ state.sel=DISHES.map(d=>d.id); save(); renderAll(); };
 document.getElementById("selNone").onclick=()=>{ state.sel=[]; save(); renderAll(); };
 document.getElementById("reset").onclick = ()=>{ state.done=[]; save(); renderList(); flash("Lista desmarcada"); };
@@ -1853,41 +1732,6 @@ document.getElementById("dlCarta").onclick = async ()=>{
 
 
 
-const QUIZ=[];
-
-let qi=0, qans=[], qorder=[];
-function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
-function quizOpen(){ qi=0; qans=[]; qorder=QUIZ.map(q=>shuffle(Object.keys(q.a))); document.getElementById("quiz").hidden=false; document.body.style.overflow="hidden"; quizRender(); }
-function quizClose(){ document.getElementById("quiz").hidden=true; document.body.style.overflow=""; }
-function quizRender(){
-  const box=document.getElementById("quizIn");
-  if(qi>=QUIZ.length){ const sc={}, off={}; TEST_CATS.forEach(p=>{ sc[p.k]=0; off[p.k]=0; }); qans.forEach(k=>sc[k]++); QUIZ.forEach(q=>Object.keys(q.a).forEach(k=>off[k]++));
-    const ranking=TEST_CATS.map(p=>({p,n:sc[p.k], pct: off[p.k]?Math.round(sc[p.k]*100/off[p.k]):0})).sort((a,b)=>b.pct-a.pct || b.n-a.n); const win=ranking[0].p;
-    const fill = "background:"+win.c; recordTest(win.k);
-    box.innerHTML=`<div class="quiz-top"><span class="eyebrow">29N · resultado</span><button type="button" class="quiz-close" data-qclose aria-label="Cerrar">✕</button></div>
-      <div class="qres"><div class="seal" style="${fill}"></div><p class="qfine">El comité ha deliberado. Por tus respuestas, serías de:</p><h3>${esc(win.n)}</h3>
-      <div class="qbars">${ranking.map(r=>`<div><span>${esc(r.p.n)}</span><span class="tr"><i style="width:${r.pct}%;background:${r.p.bar||r.p.c}"></i></span><span>${r.pct}%</span></div>`).join("")}</div>
-      <div class="btns" style="justify-content:center"><button type="button" class="btn" data-qclose>Ver la estadística</button><button type="button" class="btn ghost" data-qagain>Repetir</button></div>
-      <p class="qfine">El porcentaje es tu afinidad: cuántas veces elegiste a cada partido cuando aparecía entre las opciones.</p>
-      <p class="qfine" id="qRecMsg">Tu resultado se suma de forma anónima a la estadística de la web.</p>
-      <p class="qfine">Test de broma, sin ninguna base científica. Pase lo que pase, en la Peteirada hay sitio para todos.</p></div>`;
-    return; }
-  const q=QUIZ[qi];
-  box.innerHTML=`<div class="quiz-top"><span class="eyebrow">29N · pregunta ${qi+1} de ${QUIZ.length}</span><button type="button" class="quiz-close" data-qclose aria-label="Cerrar">✕</button></div>
-    <div class="qbar"><i style="width:${Math.round(qi*100/QUIZ.length)}%"></i></div>
-    <p class="qq" id="quizQ">${esc(q.q)}</p>
-    <div class="qopts">${qorder[qi].map(k=>`<button type="button" class="qopt" data-qa="${k}" aria-pressed="${qans[qi]===k}">${esc(q.a[k])}</button>`).join("")}</div>
-    <div class="qnav"><button type="button" class="btn small" data-qback ${qi===0?"disabled":""}>← Anterior</button><span class="qfine">Elige la que más se parezca a lo que harías</span></div>`;
-}
-(document.getElementById("quiz")||document.createElement("div")).addEventListener("click", e=>{
-  if(e.target.closest("[data-qclose]")){ const wasRes = qi>=QUIZ.length; quizClose(); if(wasRes) document.querySelector(".teststats").scrollIntoView({behavior:"smooth"}); return; }
-  const a=e.target.closest("[data-qa]"); if(a){ qans[qi]=a.dataset.qa; qi++; quizRender(); document.getElementById("quiz").scrollTop=0; return; }
-  if(e.target.closest("[data-qback]")){ if(qi>0){ qi--; quizRender(); } return; }
-  if(e.target.closest("[data-qagain]")){ quizOpen(); return; }
-});
-document.addEventListener("keydown", e=>{ if(e.key==="Escape" && document.getElementById("quiz") && !document.getElementById("quiz").hidden) quizClose(); });
-(document.getElementById("quizStart")||{}).onclick=quizOpen;
-(document.getElementById("quizStart2")||{}).onclick=quizOpen;
 
 (function(){ const n=daysTo("2026-12-19"); const el=document.getElementById("countdown");
   el.innerHTML = n>1 ? `Faltan <b>${n}</b> días para la Peteirada` : n===1 ? "<b>Mañana</b> es la Peteirada" : n===0 ? "<b>¡Hoy</b> es la Peteirada!" : "La Peteirada 2026 ya se celebró";
@@ -1897,10 +1741,13 @@ document.addEventListener("keydown", e=>{ if(e.key==="Escape" && document.getEle
 // ===== Sugerencias =====
 let CHAT=[], myChat=[];
 try{ document.getElementById("chatName").value = localStorage.getItem("peteirada-chatname")||""; }catch(e){}
+const BLOCKED=/(pedro\s*s[aá]nchez|feij[oó]o|abascal|irene\s*montero|ada\s*colau|yolanda\s*d[ií]az|puigdemont|ayuso)/i;
+function visibleChat(){ const hid=state.chatHidden||[]; return CHAT.filter(m=>!BLOCKED.test((m.nombre||"")+" "+(m.texto||"")) && !hid.includes(m.uid+"|"+m.t)); }
 function renderChat(){
+  const VIS=visibleChat();
   const box=document.getElementById("chatList"); const atBottom = box.scrollHeight-box.scrollTop-box.clientHeight<40;
   const isOwner = mode==="super";
-  box.innerHTML = CHAT.length ? CHAT.map(m=>{ const mine = UID && m.uid===UID; const d=new Date(m.t||0);
+  box.innerHTML = VIS.length ? VIS.map(m=>{ const mine = UID && m.uid===UID; const d=new Date(m.t||0);
     return `<div class="msg${mine?" mine":""}"><b>${esc(m.nombre||"Alguien")}</b><p>${esc(m.texto||"")}</p><small>${isNaN(d)?"":d.toLocaleString("es-ES",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}</small>${(mine||isOwner)?`<button type="button" class="x keep" data-cdel="${esc(m.uid)}|${m.t}" aria-label="Borrar mensaje">✕</button>`:""}</div>`; }).join("") : `<p class="hint">Todavía no hay sugerencias. Estrena el buzón.</p>`;
   const items=[...box.querySelectorAll(".msg")]; if(items.length>5){ const last5=items.slice(-5); const h=last5.reduce((a,el)=>a+el.offsetHeight,0)+10*4+8; box.style.maxHeight=h+"px"; } else box.style.maxHeight="none";
   if(atBottom || !renderChat.done){ box.scrollTop=box.scrollHeight; renderChat.done = items.length>0; }
@@ -1914,6 +1761,7 @@ document.getElementById("chatForm").addEventListener("submit", async e=>{ e.prev
   try{ await DB.doc("chat/"+UID).set({msgs}); document.getElementById("chatText").value=""; m.textContent="¡Enviada! Gracias."; const box=document.getElementById("chatList"); setTimeout(()=>box.scrollTop=box.scrollHeight,300); }
   catch(err){ m.textContent="No se pudo enviar desde aquí."; } });
 document.getElementById("chatList").addEventListener("click", async e=>{ const b=e.target.closest("[data-cdel]"); if(!b||!DB) return; const [uid,t]=b.dataset.cdel.split("|");
+  if(uid!==UID){ state.chatHidden=(state.chatHidden||[]).concat([uid+"|"+t]); save(); renderChat(); return; }
   const owner = CHAT.filter(m=>m.uid===uid); const rest=owner.filter(m=>String(m.t)!==t).map(({nombre,texto,t})=>({nombre,texto,t}));
   try{ await DB.doc("chat/"+uid).set({msgs:rest}); }catch(err){ flash("No se pudo borrar"); } });
 
