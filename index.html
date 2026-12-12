@@ -17,7 +17,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>window.PETEIRADA_FIREBASE = {"apiKey":"AIzaSyC4NSC0OmccfTWYhtx0CA1hTLd-nA58FU4","authDomain":"peteirada.firebaseapp.com","projectId":"peteirada","storageBucket":"peteirada.firebasestorage.app","messagingSenderId":"69304947720","appId":"1:69304947720:web:69d54c0917199898cb2dbd"};</script>
-<script>(function(){ var BUILD="20261209183212";
+<script>(function(){ var BUILD="20261212145532";
   function check(){ try{ fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){ return r.ok?r.text():""; }).then(function(v){ v=(v||"").trim(); if(!v||v===BUILD) return; var u=new URL(location.href); if(u.searchParams.get("v")===v) return; u.searchParams.set("v",v); location.replace(u.toString()); }).catch(function(){}); }catch(e){} }
   check(); document.addEventListener("visibilitychange",function(){ if(document.visibilityState==="visible") check(); });
 })();</script>
@@ -912,13 +912,13 @@ const DISHES = [
   steps:["Mezcla el queso crema con unas gotas de limón y una pizca de pimienta.","Abre los croissants por un lado sin llegar a partirlos del todo.","Unta el interior con la crema de queso y mete una loncha de salmón doblada.","Colócalos en bandejas y guárdalos tapados en la nevera hasta servir."],
   tip:"Si los calentáis 3 minutos en el horno antes de rellenar, quedan más crujientes. Rellenarlos como mucho 2 horas antes para que no se ablanden. En el vídeo llevan pepino: nosotros los hacemos sin pepino."},
 
- {id:"chorizos",c:"fuego",name:"Chorizos al vino",chic:"Chorizo de matanza guisado lentamente al vino blanco",time:"30 min",
+ {id:"chorizos",c:"fuego",name:"Chorizos al vino blanco",chic:"Chorizo de matanza guisado lentamente al vino blanco Godello",time:"30 min",
   ings:[
    {k:"chorizo",n:"Chorizo fresco para cocinar",q:0.24,u:"kg",s:"Carnicería"},
-   {k:"vinococina",n:"Vino blanco para cocinar",q:0.1,u:"L",s:"Despensa"},
+   {k:"godello",n:"Vino blanco Godello",q:0.1,u:"L",s:"Despensa"},
    {k:"laurel",n:"Laurel",q:1,u:"bolsa",s:"Despensa",fixed:true},
    {k:"pan",n:"Pan para mojar",q:0.25,u:"barras",s:"Panadería y masas"}],
-  steps:["Pincha los chorizos con un tenedor para que no revienten.","Dóralos un par de minutos en una cazuela amplia sin aceite.","Cubre con el vino blanco, añade una hoja de laurel y deja cocer a fuego medio unos 20 minutos, hasta que el vino reduzca a la mitad.","Córtalos en rodajas gruesas y sírvelos en cazuelitas de barro con su salsa y pan para mojar."],
+  steps:["Pincha los chorizos con un tenedor para que no revienten.","Dóralos un par de minutos en una cazuela amplia sin aceite.","Cubre con el Godello, añade una hoja de laurel y deja cocer a fuego medio unos 20 minutos, hasta que el vino reduzca a la mitad.","Córtalos en rodajas gruesas y sírvelos en cazuelitas de barro con su salsa y pan para mojar."],
   tip:"Se pueden dejar hechos por la mañana y calentar en su salsa, quedan incluso mejor."},
 
  {id:"caldeiro",c:"fuego",name:"Carne ó caldeiro",chic:"Ternera gallega ó caldeiro sobre cachelos, con pimentón de la Vera y aceite de oliva virgen extra",time:"La víspera · 2 h 30",
