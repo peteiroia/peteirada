@@ -17,7 +17,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>window.PETEIRADA_FIREBASE = {"apiKey":"AIzaSyC4NSC0OmccfTWYhtx0CA1hTLd-nA58FU4","authDomain":"peteirada.firebaseapp.com","projectId":"peteirada","storageBucket":"peteirada.firebasestorage.app","messagingSenderId":"69304947720","appId":"1:69304947720:web:69d54c0917199898cb2dbd"};</script>
-<script>(function(){ var BUILD="20261212145748";
+<script>(function(){ var BUILD="20261212210637";
   function check(){ try{ fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){ return r.ok?r.text():""; }).then(function(v){ v=(v||"").trim(); if(!v||v===BUILD) return; var u=new URL(location.href); if(u.searchParams.get("v")===v) return; u.searchParams.set("v",v); location.replace(u.toString()); }).catch(function(){}); }catch(e){} }
   check(); document.addEventListener("visibilitychange",function(){ if(document.visibilityState==="visible") check(); });
 })();</script>
@@ -936,6 +936,23 @@ const DISHES = [
   steps:["Pon la ternera en una olla grande con agua fría, la cebolla, el ajo, laurel y sal.","Cuece a fuego suave unas 2-2 h 30 min, hasta que esté tierna (unos 45 minutos en olla exprés).","Cuece las patatas con piel en el mismo caldo y córtalas en rodajas gruesas (cachelos).","Guarda la carne dentro de su caldo. El día de la cena, caliéntala ahí mismo.","Corta la carne en dados o tiras, colócala sobre los cachelos y termina con sal gorda, pimentón y un buen chorro de aceite."],
   tip:"Se sirve igual que el pulpo, en platitos de madera o cazuelitas de barro."},
 
+ {id:"carrilleras",c:"fuego",name:"Carrilleras al vino tinto",chic:"Carrilleras de cerdo melosas, guisadas a fuego lento al vino tinto, con patatas y pimiento rojo asado",time:"La víspera · 3 h",
+  ings:[
+   {k:"carrilleras",n:"Carrilleras de cerdo",q:0.5,u:"kg",s:"Carnicería"},
+   {k:"vinotinto",n:"Vino tinto para guisar",q:0.25,u:"L",s:"Despensa"},
+   {k:"caldocarne",n:"Caldo de carne",q:0.2,u:"L",s:"Despensa"},
+   {k:"cebolla",n:"Cebollas",q:0.5,u:"ud",s:"Frutería"},
+   {k:"zanahoria",n:"Zanahorias",q:0.5,u:"ud",s:"Frutería"},
+   {k:"ajo",n:"Ajo",q:0.1,u:"cabezas",s:"Frutería"},
+   {k:"patatadorar",n:"Patatas para dorar",q:0.6,u:"kg",s:"Frutería"},
+   {k:"pimrojo",n:"Pimientos rojos para asar",q:1,u:"ud",s:"Frutería"},
+   {k:"aceite",n:"Aceite de oliva virgen extra",q:0.08,u:"L",s:"Despensa"},
+   {k:"harina",n:"Harina para enharinar",q:1,u:"paquete",s:"Despensa",fixed:true},
+   {k:"tomillo",n:"Tomillo",q:1,u:"bote",s:"Despensa",fixed:true},
+   {k:"laurel",n:"Laurel",q:1,u:"bolsa",s:"Despensa",fixed:true}],
+  steps:["La víspera, salpimienta las carrilleras, pásalas por harina y dóralas por tandas en una cazuela grande con un poco de aceite. Resérvalas.","En el mismo aceite pocha a fuego lento la cebolla, la zanahoria y el ajo picados, unos 15 minutos.","Vuelve a meter las carrilleras, cubre con el vino tinto y deja hervir 5 minutos para que se vaya el alcohol. Añade el caldo, el laurel y el tomillo.","Cuece tapado a fuego muy suave unas 2 h 30 min (45 minutos en olla exprés), hasta que se deshagan con una cuchara. Tritura la salsa si la quieres fina y guárdalas dentro de ella en la nevera.","Asa los pimientos enteros al horno a 200 °C unos 45 minutos, déjalos tapados 15 minutos, pélalos y córtalos en tiras con aceite, ajo y sal.","El día de la cena, corta las patatas en dados y dóralas en aceite o al horno. Calienta las carrilleras en su salsa y sírvelas sobre las patatas con las tiras de pimiento por encima."],
+  tip:"Quedan mejor hechas el día antes: la salsa se asienta y, en frío, se le quita fácilmente la grasa de arriba."},
+
  {id:"lacon",c:"fuego",name:"Lacón cocido",chic:"Lacón curado cocido en su caldo, cachelo y pimentón de la Vera",time:"Desalar 48 h · 3 h de cocción",
   ings:[
    {k:"laconp",n:"Lacón curado (con hueso)",q:0.4,u:"kg",s:"Carnicería"},
@@ -1091,6 +1108,8 @@ const TASKS = [
  {id:"mejillonenc",d:"2026-12-14",title:"Encargar el mejillón en la pescadería para el sábado",dish:"mejillones"},
  {id:"laconbuy",d:"2026-12-16",title:"Comprar el lacón y ponerlo a desalar (48 h, cambiando el agua)",dish:"lacon"},
  {id:"frescos",d:"2026-12-17",title:"Compra de frescos: carne, verdura, fruta, huevos y quesos"},
+ {id:"carrilleras",d:"2026-12-18",title:"Guisar las carrilleras al vino tinto y guardarlas en su salsa",dish:"carrilleras"},
+ {id:"pimientos",d:"2026-12-18",title:"Asar y pelar los pimientos rojos de las carrilleras",dish:"carrilleras"},
  {id:"caldeiro",d:"2026-12-18",title:"Cocer la carne ó caldeiro y guardarla en su caldo",dish:"caldeiro"},
  {id:"laconcook",d:"2026-12-18",title:"Cocer el lacón y guardarlo en su caldo",dish:"lacon"},
  {id:"huevos",d:"2026-12-18",title:"Cocer y rellenar los huevos (el mejillón de encima, el sábado)",dish:"huevos"},
@@ -1105,14 +1124,14 @@ const TASKS = [
  {id:"croissant",d:"2026-12-19",t:"Tarde",title:"Rellenar los croissants (como mucho 2 h antes)",dish:"croissant"},
  {id:"fruta",d:"2026-12-19",t:"Tarde",title:"Montar las brochetas de fruta (como mucho 3 h antes)",dish:"fruta"},
  {id:"quesos",d:"2026-12-19",t:"Tarde",title:"Sacar los quesos 1 h antes y montar las tablas",dish:"quesos"},
- {id:"calentar",d:"2026-12-19",t:"Cena",title:"Hornear los hojaldres y calentar los platos calientes en su caldo",cond:()=>["hojaldre","caldeiro","lacon","chorizos"].some(id=>state.sel.includes(id))},
+ {id:"calentar",d:"2026-12-19",t:"Cena",title:"Hornear los hojaldres y calentar los platos calientes en su caldo",cond:()=>["hojaldre","caldeiro","carrilleras","lacon","chorizos"].some(id=>state.sel.includes(id))},
  {id:"vapor",d:"2026-12-19",t:"Cena",title:"Abrir los mejillones al vapor en tandas",dish:"mejillones"},
  {id:"cafe",d:"2026-12-19",t:"Sobremesa",title:"Preparar el café de pota descafeinado",dish:"cafe"},
  {id:"queimada",d:"2026-12-19",t:"Sobremesa",title:"Queimada y conxuro",dish:"queimada"}
 ];
 const DEFAULT_VIDEOS = {huevos:"https://youtube.com/shorts/DTqcpBCSxhk", croissant:"https://youtube.com/shorts/bfxTcfU_-xc", hojaldre:"https://youtube.com/shorts/exZhUA5spTQ", chorizos:"https://youtube.com/shorts/mZlsV7bUdTM", caldeiro:"https://youtube.com/shorts/00YJFwrSce8", quesos:"https://youtube.com/shorts/FJOLBfS40XA", fruta:"https://youtube.com/shorts/V0QfQA9ARec", larpeira:"https://youtube.com/shorts/NLHTdjjd_1c", postres:"https://youtube.com/shorts/aUJ4lfXpd60", cafe:"https://youtube.com/shorts/MdLuZb3gj9Y", queimada:"https://youtube.com/shorts/N3cO80UNoV8"};
 const LS = "peteirada-2026-v3";
-const SHARED = ["chatHidden","videos","base","wineGoal","show","welcome","autoGuests","testUrl","rsvpManual","guests","sel","done","stock","ov","custom","fruits","drinks","menaje","people","who","enc","encDone","mob","eq","eqCustom","tasks","taskCustom","pinHash"];
+const SHARED = ["added","chatHidden","videos","base","wineGoal","show","welcome","autoGuests","testUrl","rsvpManual","guests","sel","done","stock","ov","custom","fruits","drinks","menaje","people","who","enc","encDone","mob","eq","eqCustom","tasks","taskCustom","pinHash"];
 let state = {guests:50, sel:DISHES.map(d=>d.id), done:[], stock:{}, ov:{}, custom:{},
   fruits:["pina","fresa","uva","kiwi","mandarina"],
   drinks:Object.fromEntries(DRINKS.map(d=>[d.k,{on:!d.off,pp:d.pp}])),
@@ -1121,6 +1140,7 @@ let state = {guests:50, sel:DISHES.map(d=>d.id), done:[], stock:{}, ov:{}, custo
 try{ const s = JSON.parse(localStorage.getItem(LS)||"null"); if(s){ for(const key in s) state[key]=s[key]; } else { const o = JSON.parse(localStorage.getItem("peteirada-2026-v2")||"null"); if(o){ ["stock","fruits","menaje","done"].forEach(key=>{ if(o[key]) state[key]=o[key]; }); if(o.drinks) for(const k in o.drinks) if(state.drinks[k]) state.drinks[k]=o.drinks[k]; } } }catch(e){}
 try{ if(!localStorage.getItem(LS)) Object.assign(state, {"autoGuests": true, "custom": {}, "done": [], "drinks": {"agua": {"on": true, "pp": 0.5}, "branco": {"on": true, "pp": 0.18}, "cava": {"on": true, "pp": 0.17}, "cerveza": {"on": true, "pp": 1.2}, "cervezasin": {"on": true, "pp": 0.3}, "cola": {"on": true, "pp": 0.6}, "hielo": {"on": true, "pp": 0.3}, "licores": {"on": false, "pp": 0.04}, "naranjada": {"on": true, "pp": 0.4}, "tinto": {"on": true, "pp": 0.22}, "zumo": {"on": true, "pp": 0.15}}, "enc": {"larpeira": {"on": true, "sitio": ""}, "quesos": {"on": false, "sitio": ""}}, "encDone": [], "eq": {}, "eqCustom": [], "fruits": ["pina", "fresa", "uva", "kiwi", "mandarina", "platano", "arandano"], "guests": 55, "menaje": {"basura": {"on": true, "pp": 0.15}, "cocina": {"on": true, "pp": 0.1}, "copa": {"on": true, "pp": 2}, "cuchara": {"on": true, "pp": 1}, "cucharilla": {"on": true, "pp": 1.5}, "cuchillo": {"on": true, "pp": 1}, "platollano": {"on": true, "pp": 1.5}, "platopostre": {"on": true, "pp": 1}, "removedor": {"on": true, "pp": 1.2}, "servilleta": {"on": true, "pp": 4}, "tenedor": {"on": true, "pp": 2}, "vaso": {"on": true, "pp": 2}, "vasocafe": {"on": true, "pp": 1.2}}, "mob": {"bancos": 0, "mesas": 10, "plazasBanco": 3, "plazasMesa": 8}, "ov": {}, "people": [], "pinHash": "c0b0d62c0e3ce4cd9efebf0b440ac96cd505def49f02e4437455fb3048aa7738", "rsvpManual": [], "sel": ["quesos", "hojaldre", "huevos", "croissant", "chorizos", "caldeiro", "fruta", "larpeira", "postres", "cafe", "queimada"], "show": {}, "stock": {}, "taskCustom": [], "tasks": {}, "testUrl": "", "welcome": "", "who": {}}); }catch(e){}
 function normalize(){
+  state.added=state.added||[]; ["carrilleras"].forEach(id=>{ if(!state.added.includes(id)){ state.added.push(id); if(state.sel && !state.sel.includes(id)) state.sel.push(id); window.__mig=true; } });
   DRINKS.forEach(d=>{ if(!state.drinks[d.k]) state.drinks[d.k]={on:!d.off,pp:d.pp}; });
   MENAJE.forEach(m=>{ if(!state.menaje[m.k]) state.menaje[m.k]={on:true,pp:m.pp}; });
   state.people=state.people||[]; state.who=state.who||{}; state.enc=state.enc||{}; state.encDone=state.encDone||[];
@@ -1150,7 +1170,7 @@ function applyRemote(plan){
   if(active && /INPUT|SELECT|TEXTAREA/.test(active.tagName) && !active.closest("#team .chips")){ deferred=plan; return; }
   deferred=null; SHARED.forEach(k=>{ if(plan[k]!==undefined) state[k]=plan[k]; }); normalize();
   try{ localStorage.setItem(LS, JSON.stringify(state)); }catch(e){}
-  renderAll();
+  renderAll(); if(window.__mig){ window.__mig=false; save(); }
 }
 document.addEventListener("focusout", ()=>{ setTimeout(()=>{ if(deferred && !(document.activeElement && /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))) applyRemote(deferred); }, 50); });
 (async()=>{
