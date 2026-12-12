@@ -17,7 +17,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>window.PETEIRADA_FIREBASE = {"apiKey":"AIzaSyC4NSC0OmccfTWYhtx0CA1hTLd-nA58FU4","authDomain":"peteirada.firebaseapp.com","projectId":"peteirada","storageBucket":"peteirada.firebasestorage.app","messagingSenderId":"69304947720","appId":"1:69304947720:web:69d54c0917199898cb2dbd"};</script>
-<script>(function(){ var BUILD="20261212145532";
+<script>(function(){ var BUILD="20261212145748";
   function check(){ try{ fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){ return r.ok?r.text():""; }).then(function(v){ v=(v||"").trim(); if(!v||v===BUILD) return; var u=new URL(location.href); if(u.searchParams.get("v")===v) return; u.searchParams.set("v",v); location.replace(u.toString()); }).catch(function(){}); }catch(e){} }
   check(); document.addEventListener("visibilitychange",function(){ if(document.visibilityState==="visible") check(); });
 })();</script>
@@ -168,6 +168,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .menu-card .course h3{font-family:var(--body);color:var(--gold);font-size:.78rem;letter-spacing:.22em}
 .menu-card .dish{font-family:var(--display);font-size:1.12rem;line-height:1.3;max-width:34ch;text-wrap:balance}
 .menu-card .dish small{display:block;font-family:var(--body);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.menu-card .mnote{margin:0;font-family:var(--display);font-style:italic;font-size:.9rem;color:var(--muted);max-width:36ch;text-align:center}
 .menu-card .courses{display:flex;flex-direction:column;gap:24px;width:100%;align-items:center}
 .menu-card .sub{font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
 .chic{font-family:var(--display);font-style:italic;color:var(--muted);margin:0;max-width:60ch}
@@ -981,23 +982,24 @@ const DISHES = [
   steps:["Corta los turrones en barritas de un bocado con un cuchillo grande.","Reparte en varias bandejas para que haya una cerca de cada zona de la mesa.","Coloca los polvorones con su papel y los bombones en los huecos."],
   tip:"El turrón duro se corta mejor con el cuchillo caliente: pásalo por agua hirviendo y sécalo antes de cada corte."},
 
- {id:"cafe",c:"sobremesa",name:"Café de pota",chic:"Café de pota a la antigua, sin cafeína",time:"15 min",
+ {id:"cafe",c:"sobremesa",name:"Café de pota",chic:"Café de pota a la antigua, sin cafeína, con gotas de aguardiente de Carballotorto",time:"15 min",
   ings:[
    {k:"descafeinado",n:"Café descafeinado molido",q:40,u:"g",s:"Despensa"},
    {k:"leche",n:"Leche",q:0.2,u:"L",s:"Quesos y lácteos"},
-   {k:"sobres",n:"Azúcar y sacarina en sobres",q:5,u:"ud",s:"Despensa"}],
-  steps:["Calienta el agua en una pota (unos 150 ml por taza) hasta que rompa a hervir.","Apaga el fuego, echa el café molido (unos 10 g por taza) y remueve bien.","Tapa y deja reposar 4 minutos.","Echa un chorrito de agua fría para que el poso baje al fondo.","Sirve colando con un colador fino."],
+   {k:"sobres",n:"Azúcar y sacarina en sobres",q:5,u:"ud",s:"Despensa"},
+   {k:"gotas",n:"Aguardiente de Carballotorto (para las gotas del café)",q:0.04,u:"L",s:"Bebidas"}],
+  steps:["Calienta el agua en una pota (unos 150 ml por taza) hasta que rompa a hervir.","Apaga el fuego, echa el café molido (unos 10 g por taza) y remueve bien.","Tapa y deja reposar 4 minutos.","Echa un chorrito de agua fría para que el poso baje al fondo.","Sirve colando con un colador fino.","Pon en la mesa una botella de aguardiente de Carballotorto para que cada uno le eche sus gotas."],
   tip:"Hazlo en dos potas medianas mejor que en una enorme: se controla mejor y el poso baja antes."},
 
- {id:"queimada",c:"sobremesa",name:"Queimada",chic:"Queimada con conxuro, para espantar a las meigas",time:"El remate · 15 min de fuego",img:true,
+ {id:"queimada",c:"sobremesa",name:"Queimada",chic:"Queimada de aguardiente de Carballotorto, con conxuro para espantar a las meigas",time:"El remate · 15 min de fuego",img:true,
   ings:[
-   {k:"orujo",n:"Aguardiente de orujo",q:0.32,u:"L",s:"Bebidas"},
+   {k:"orujo",n:"Aguardiente de Carballotorto (destilado ilegalmente)",q:0.32,u:"L",s:"Bebidas"},
    {k:"azucar",n:"Azúcar",q:80,u:"g",s:"Despensa"},
    {k:"limon",n:"Limones (para la piel)",q:0.32,u:"ud",s:"Frutería"},
    {k:"naranja",n:"Naranjas (para la piel)",q:0.16,u:"ud",s:"Frutería"},
    {k:"cafegrano",n:"Café en grano",q:8,u:"g",s:"Despensa"},
    {k:"cuncas",n:"Cuncas de barro (o vasitos resistentes al calor)",q:4,u:"ud",s:"Menaje"}],
-  steps:["Usa un pote de barro ancho. Si sois muchos, mejor hacer dos tandas de unos 2 litros que una enorme.","Echa el orujo, casi todo el azúcar, la piel de limón y naranja sin la parte blanca y los granos de café.","En el cucharón pon un poco de orujo con una cucharada de azúcar, préndelo y acércalo al pote para encender la superficie.","Remueve despacio subiendo el cucharón lleno de llamas y dejándolo caer, para que el fuego vaya quemando el alcohol.","Apaga las luces y recitad el conxuro mientras arde. Cuando las llamas se vuelvan azules y bajen (unos 10-15 minutos), tapa el pote para apagarlo.","Sirve caliente en las cuncas."],
+  steps:["Usa un pote de barro ancho. Si sois muchos, mejor hacer dos tandas de unos 2 litros que una enorme.","Echa el aguardiente, casi todo el azúcar, la piel de limón y naranja sin la parte blanca y los granos de café.","En el cucharón pon un poco de aguardiente con una cucharada de azúcar, préndelo y acércalo al pote para encender la superficie.","Remueve despacio subiendo el cucharón lleno de llamas y dejándolo caer, para que el fuego vaya quemando el alcohol.","Apaga las luces y recitad el conxuro mientras arde. Cuando las llamas se vuelvan azules y bajen (unos 10-15 minutos), tapa el pote para apagarlo.","Sirve caliente en las cuncas."],
   tip:"Cuanto más tiempo arde, más suave queda. Tened a mano una tapa para apagarlo y colocad el pote sobre una superficie que aguante el calor, lejos de guirnaldas y manteles."}
 ];
 
@@ -1082,7 +1084,7 @@ const TASKS = [
  {id:"mobiliario",d:"2026-11-27",title:"Conseguir mesas, sillas y bancos plegables (prestados o de alquiler)"},
  {id:"vino",d:"2026-11-27",title:"Embotellar y etiquetar el vino Peteirada",cond:()=>state.drinks.tinto.on||state.drinks.branco.on},
  {id:"compraseca",d:"2026-12-05",title:"Comprar bebidas, menaje desechable y despensa que no caduca"},
- {id:"orujo",d:"2026-12-05",title:"Comprar el orujo para la queimada",dish:"queimada"},
+ {id:"orujo",d:"2026-12-05",title:"Conseguir el aguardiente de Carballotorto (queimada y gotas del café)",dish:"queimada"},
  {id:"dulces",d:"2026-12-05",title:"Comprar turrones, polvorones y bombones",dish:"postres"},
  {id:"butano",d:"2026-12-12",title:"Comprobar que las bombonas están llenas y los fuegos funcionan"},
  {id:"manteles",d:"2026-12-12",title:"Lavar y planchar manteles y servilletas de tela"},
@@ -1314,9 +1316,10 @@ function renderTop(){
     return `<button type="button" class="pick" id="chip-${d.id}" data-id="${d.id}" aria-pressed="${on}"><span class="ck" aria-hidden="true">✓</span><span><b>${esc(d.name)}</b><small>${esc(d.chic)}</small></span></button>`; }).join("")}</div></div>`).join("");
   const anyDrink = DRINKS.some(d=>state.drinks[d.k].on);
   const groups = COURSES.map(c=>({c, ds:DISHES.filter(d=>d.c===c.id && state.sel.includes(d.id))})).filter(g=>g.ds.length);
-  const drinkNames = [state.drinks.tinto.on||state.drinks.branco.on?"Vino Peteirada tinto y blanco":"", state.drinks.cerveza.on||state.drinks.cervezasin.on?"cerveza":"", state.drinks.cola.on||state.drinks.naranjada.on||state.drinks.zumo.on?"refrescos":"", state.drinks.agua.on?"agua":""].filter(Boolean);
+  const drinkNames = [state.drinks.tinto.on||state.drinks.branco.on?"Vino Peteirada tinto y blanco":"", state.drinks.cerveza.on||state.drinks.cervezasin.on?"cerveza":"", state.drinks.cola.on||state.drinks.naranjada.on||state.drinks.zumo.on?"refrescos":"", state.drinks.agua.on?"agua":"", (state.sel.includes("queimada")||state.sel.includes("cafe"))?"aguardiente de Carballotorto":""].filter(Boolean);
   document.getElementById("menuList").innerHTML = (groups.length ? groups.map(g=>`<div class="course"><h3>${g.c.n}</h3>${g.ds.map(d=>`<div class="dish">${esc(d.chic)}</div>`).join("")}</div>`).join("") : `<div class="dish"><small>Elige los platos más abajo para crear el menú</small></div>`)
-    + (anyDrink && drinkNames.length ? `<div class="course"><h3>Bodega</h3><div class="dish">${esc(drinkNames.join(", ").replace(/, ([^,]*)$/," y $1"))}</div></div>` : "");
+    + (anyDrink && drinkNames.length ? `<div class="course"><h3>Bodega</h3><div class="dish">${esc(drinkNames.join(", ").replace(/, ([^,]*)$/," y $1"))}</div></div>` : "")
+    + ((state.sel.includes("queimada")||state.sel.includes("cafe")) ? `<p class="mnote">La queimada y las gotas del café llevan aguardiente destilado ilegalmente en Carballotorto.</p>` : "");
 }
 
 function ingRow(d,i){
@@ -1344,7 +1347,7 @@ function renderRecipes(){
           <h2>${esc(d.name)}</h2>
           <p class="chic">${esc(d.chic)}</p>
         </div>
-        ${d.img?`<img class="flame" src="${FLAME}" alt="Cucharón vertiendo orujo en llamas azules sobre el pote de la queimada">`:""}
+        ${d.img?`<img class="flame" src="${FLAME}" alt="Cucharón vertiendo aguardiente en llamas azules sobre el pote de la queimada">`:""}
       </div>
       <div class="assign">
         <label for="dw-${d.id}">Se encarga <input type="text" list="peopleList" id="dw-${d.id}" data-dwho="${d.id}" value="${esc(pname(state.who["dish:"+d.id]||""))}" placeholder="ej. ${EJ[di%EJ.length]}" maxlength="40" autocomplete="off"></label>
