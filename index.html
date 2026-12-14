@@ -17,7 +17,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>window.PETEIRADA_FIREBASE = {"apiKey":"AIzaSyC4NSC0OmccfTWYhtx0CA1hTLd-nA58FU4","authDomain":"peteirada.firebaseapp.com","projectId":"peteirada","storageBucket":"peteirada.firebasestorage.app","messagingSenderId":"69304947720","appId":"1:69304947720:web:69d54c0917199898cb2dbd"};</script>
-<script>(function(){ var BUILD="20261212210637";
+<script>(function(){ var BUILD="20261214110325";
   function check(){ try{ fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){ return r.ok?r.text():""; }).then(function(v){ v=(v||"").trim(); if(!v||v===BUILD) return; var u=new URL(location.href); if(u.searchParams.get("v")===v) return; u.searchParams.set("v",v); location.replace(u.toString()); }).catch(function(){}); }catch(e){} }
   check(); document.addEventListener("visibilitychange",function(){ if(document.visibilityState==="visible") check(); });
 })();</script>
@@ -643,7 +643,7 @@ footer{font-size:.85rem;color:var(--muted)}
       <div class="aport">
         <label for="rMesas">Mesas<input type="number" id="rMesas" min="0" max="10" step="1" inputmode="numeric"></label>
         <label for="rSillas">Sillas (1 asiento)<input type="number" id="rSillas" min="0" max="60" step="1" inputmode="numeric"></label>
-        <label for="rBancos">Bancos (4 asientos)<input type="number" id="rBancos" min="0" max="20" step="1" inputmode="numeric"></label>
+        <label for="rBancos">Bancos (3 asientos)<input type="number" id="rBancos" min="0" max="20" step="1" inputmode="numeric"></label>
       </div>
       <div class="aport" hidden style="grid-template-columns:repeat(2,minmax(0,1fr))">
         <label for="rTinto">Botellas de vino tinto<input type="number" id="rTinto" min="0" max="60" step="1" inputmode="numeric"></label>
@@ -757,7 +757,7 @@ footer{font-size:.85rem;color:var(--muted)}
   <section class="block pro-only" aria-labelledby="mobTitle">
     <span class="eyebrow">Para montar la sala</span>
     <h2 id="mobTitle">Mobiliario</h2>
-    <p class="lede">Mesas, sillas y bancos plegables. Lo que la gente apunta en «Apúntate» se descuenta solo en la lista de la compra. Cada banco cuenta como 4 asientos y cada silla como 1.</p>
+    <p class="lede">Mesas, sillas y bancos plegables. Lo que la gente apunta en «Apúntate» se descuenta solo en la lista de la compra. Cada banco cuenta como 3 asientos y cada silla como 1.</p>
     <div class="mobset">
       <label for="mbMesa">Mesas objetivo (máx. 10) <input type="number" id="mbMesa" data-mob="mesas" min="1" max="10" step="1" inputmode="numeric"></label>
     </div>
@@ -1144,7 +1144,7 @@ function normalize(){
   DRINKS.forEach(d=>{ if(!state.drinks[d.k]) state.drinks[d.k]={on:!d.off,pp:d.pp}; });
   MENAJE.forEach(m=>{ if(!state.menaje[m.k]) state.menaje[m.k]={on:true,pp:m.pp}; });
   state.people=state.people||[]; state.who=state.who||{}; state.enc=state.enc||{}; state.encDone=state.encDone||[];
-  state.mob=Object.assign({plazasMesa:8,bancos:0,plazasBanco:4,mesas:10}, state.mob||{}); if(!state.mob.mesas||state.mob.mesas===8) state.mob.mesas=10;
+  state.mob=Object.assign({plazasMesa:8,bancos:0,plazasBanco:3,mesas:10}, state.mob||{}); state.mob.plazasBanco=3; if(!state.mob.mesas||state.mob.mesas===8) state.mob.mesas=10;
   state.eq=state.eq||{}; state.eqCustom=state.eqCustom||[]; state.tasks=state.tasks||{}; state.taskCustom=state.taskCustom||[]; state.rsvpManual=state.rsvpManual||[]; state.testUrl=state.testUrl||""; state.show=state.show||{}; state.wineGoal=state.wineGoal||{}; state.chatHidden=state.chatHidden||[]; state.videos=Object.assign({}, DEFAULT_VIDEOS, state.videos||{}); state.welcome=state.welcome||""; if(state.autoGuests===undefined) state.autoGuests=true; state.pinHash=state.pinHash||"c0b0d62c0e3ce4cd9efebf0b440ac96cd505def49f02e4437455fb3048aa7738";
 }
 normalize();
@@ -1208,7 +1208,7 @@ document.addEventListener("focusout", ()=>{ setTimeout(()=>{ if(deferred && !(do
 let DB=null, UID=null, rsvpRemote=[], rsvpCanWrite=false, myDoc=null, rsvpDirty=false;
 let draft={nombre:"", personas:[], mesas:0, sillas:0, bancos:0, tinto:0, blanco:0};
 function allRsvps(){ return rsvpRemote.map(r=>Object.assign({remote:true},r)).concat((state.rsvpManual||[]).map(r=>Object.assign({manual:true},r))); }
-function rsvpTotals(){ const t={personas:0,mesas:0,sillas:0,bancos:0,tinto:0,blanco:0,fams:0}; allRsvps().forEach(r=>{ t.fams++; t.personas+=(r.personas||[]).length; t.mesas+=+r.mesas||0; t.sillas+=+r.sillas||0; t.bancos+=+r.bancos||0; t.tinto+=+r.tinto||0; t.blanco+=+r.blanco||0; }); t.asientos=t.sillas+4*t.bancos; return t; }
+function rsvpTotals(){ const t={personas:0,mesas:0,sillas:0,bancos:0,tinto:0,blanco:0,fams:0}; allRsvps().forEach(r=>{ t.fams++; t.personas+=(r.personas||[]).length; t.mesas+=+r.mesas||0; t.sillas+=+r.sillas||0; t.bancos+=+r.bancos||0; t.tinto+=+r.tinto||0; t.blanco+=+r.blanco||0; }); t.asientos=t.sillas+3*t.bancos; return t; }
 function wineGoal(k){ const v=Math.round(num((state.wineGoal||{})[k]||0)); return v>0?v:null; }
 function aportado(k){ const t=rsvpTotals(); return k==="mb_mesa"?t.mesas:k==="mb_asiento"?t.asientos:k==="dr_tinto"?t.tinto:k==="dr_branco"?t.blanco:0; }
 function cleanNames(arr){ return arr.map(n=>String(n||"").trim().slice(0,30)).filter(Boolean).slice(0,30); }
@@ -1325,7 +1325,7 @@ function dayLabel(d){ const s=new Date(d+"T12:00:00").toLocaleDateString("es-ES"
 const SEATS_GOAL = 60;
 const MOB = [
  {k:"mesa",n:"Mesas plegables",calc:()=>Math.min(10,Math.max(1,Math.round(state.mob.mesas||10)))},
- {k:"asiento",n:"Asientos (sillas, o bancos de 4)",calc:()=>SEATS_GOAL}
+ {k:"asiento",n:"Asientos (sillas, o bancos de 3)",calc:()=>SEATS_GOAL}
 ];
 
 function renderTop(){
@@ -1430,12 +1430,12 @@ function buildList(){
   MOB.forEach(m=>{ const n=m.calc(); if(n>0) add("mb_"+m.k,{k:"mb_"+m.k,n:m.n,u:"ud",s:"Mobiliario",q:n},null); });
   eqItems().forEach(e=>{ if(e.on && e.qty>0) add("eq_"+e.k,{k:"eq_"+e.k,n:e.n,u:"ud",s:EQ_SEC[e.g]||"Otros",q:e.qty},null); });
   return SECTIONS.map(s=>({s, items:[...map.values()].filter(x=>x.s===s).sort((a,b)=>a.n.localeCompare(b.n,"es")).map(x=>{
-    const need = roundBuy(x.q,x.u); const ap = aportado(x.k); if(ap) x.dishes=[x.k==="mb_asiento"?(()=>{ const t=rsvpTotals(); return `Aportan los invitados: ${t.sillas} sillas + ${t.bancos} bancos de 4 = ${t.asientos} asientos`; })():"Aportan los invitados: "+ap]; const have = num(state.stock[x.k]||0) + ap;
+    const need = roundBuy(x.q,x.u); const ap = aportado(x.k); if(ap) x.dishes=[x.k==="mb_asiento"?(()=>{ const t=rsvpTotals(); return `Aportan los invitados: ${t.sillas} sillas + ${t.bancos} bancos de 3 = ${t.asientos} asientos`; })():"Aportan los invitados: "+ap]; const have = num(state.stock[x.k]||0) + ap;
     const buy = Math.max(0, roundBuy(need-have, x.u)); return Object.assign(x,{need,have,buy}); })})).filter(g=>g.items.length);
 }
 function buyText(x){
   if(x.buy<=0) return "Ya lo tenéis";
-  if(x.k==="mb_asiento") return `${x.buy} asientos (${x.buy} sillas o ${Math.ceil(x.buy/4)} bancos)`;
+  if(x.k==="mb_asiento") return `${x.buy} asientos (${x.buy} sillas o ${Math.ceil(x.buy/3)} bancos)`;
   let t = fmtBuy(x.buy,x.u,x.u1);
   if(x.u==="ud") t = x.buy+" ud";
   return t;
@@ -1474,8 +1474,8 @@ function renderMob(){
   const row=(n,sub,v)=>`<div class="prow" style="grid-template-columns:minmax(0,1fr) auto"><span class="nm">${n}<small>${sub}</small></span><span class="qn">${v}</span></div>`;
   document.getElementById("mob").innerHTML =
     row("Mesas plegables", `Aportadas: ${t.mesas} · objetivo ${objM}`, `${Math.min(haveM,99)} / ${objM}`) +
-    row("Asientos", `Aportados: ${t.sillas} sillas + ${t.bancos} bancos de 4 = ${t.asientos} · hacen falta ${need}`, `${haveS} / ${need}`) +
-    row(haveS>=need?"¡Objetivo cumplido!":"Faltan asientos", haveS>=need?"Hay 60 asientos o más":`Equivale a ${need-haveS} sillas o ${Math.ceil((need-haveS)/4)} bancos de 4`, haveS>=need?"✓":String(need-haveS));
+    row("Asientos", `Aportados: ${t.sillas} sillas + ${t.bancos} bancos de 3 = ${t.asientos} · hacen falta ${need}`, `${haveS} / ${need}`) +
+    row(haveS>=need?"¡Objetivo cumplido!":"Faltan asientos", haveS>=need?"Hay 60 asientos o más":`Equivale a ${need-haveS} sillas o ${Math.ceil((need-haveS)/3)} bancos de 3`, haveS>=need?"✓":String(need-haveS));
 }
 function renderEquip(){
   const items=eqItems();
