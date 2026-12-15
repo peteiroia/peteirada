@@ -17,7 +17,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>window.PETEIRADA_FIREBASE = {"apiKey":"AIzaSyC4NSC0OmccfTWYhtx0CA1hTLd-nA58FU4","authDomain":"peteirada.firebaseapp.com","projectId":"peteirada","storageBucket":"peteirada.firebasestorage.app","messagingSenderId":"69304947720","appId":"1:69304947720:web:69d54c0917199898cb2dbd"};</script>
-<script>(function(){ var BUILD="20261215181203";
+<script>(function(){ var BUILD="20261215181239";
   function check(){ try{ fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){ return r.ok?r.text():""; }).then(function(v){ v=(v||"").trim(); if(!v||v===BUILD) return; var u=new URL(location.href); if(u.searchParams.get("v")===v) return; u.searchParams.set("v",v); location.replace(u.toString()); }).catch(function(){}); }catch(e){} }
   check(); document.addEventListener("visibilitychange",function(){ if(document.visibilityState==="visible") check(); });
 })();</script>
@@ -634,6 +634,7 @@ footer{font-size:.85rem;color:var(--muted)}
     <p class="warnbox" style="margin:0"><b>Confirma lo antes posible.</b> Con las personas que apuntéis se calculan todas las cantidades de comida, bebida, mesas y sillas.</p>
     <p class="lede">Pon tu nombre y el de todos los que venís contigo. Si puedes traer mesas, sillas o bancos plegables, apúntalo también: todo se va sumando.</p>
     <div class="totals" id="rsvpTotals"></div>
+    <button type="button" class="btn keep" id="rsvpPhoto" style="margin:4px 0 14px">📸 Foto del resumen</button>
     <form class="rform" id="rsvpForm">
       <label class="lb" for="rName">Tu nombre</label>
       <input type="text" id="rName" maxlength="40" placeholder="Ej. Peteiro" autocomplete="given-name" required>
@@ -1870,6 +1871,40 @@ document.querySelector(".quicknav").addEventListener("click", e=>{ const b=e.tar
   bar.addEventListener("click", e=>{ const r=bar.getBoundingClientRect(), d=a.duration||55; a.currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*d; if(a.paused) play(); });
   ui(); const p=a.play(); if(p&&p.catch) p.catch(()=>{});   // si el navegador deja, arranca solo
 })();
+
+// Foto (PNG) del resumen de apuntados, mesas, sillas y bancos
+document.getElementById("rsvpPhoto").addEventListener("click", async ()=>{
+  const t=rsvpTotals(), list=allRsvps(), W=1080, P=70, cream="#fbf6ec", red="#8e1626", gold="#a87a22", ink="#1b231e", muted="#6b6257", pine="#1d4a37";
+  try{ await document.fonts.ready; }catch(e){}
+  const rowH=r=>{ const tg=(r.mesas||r.sillas||r.bancos)?1:0; return 92+tg*44; };
+  const H=P+260+250+60+list.reduce((a,r)=>a+rowH(r),0)+(list.length?0:80)+120;
+  const c=document.createElement("canvas"); c.width=W; c.height=H; const x=c.getContext("2d");
+  x.fillStyle=cream; x.fillRect(0,0,W,H); x.strokeStyle=gold; x.lineWidth=4; x.strokeRect(28,28,W-56,H-56);
+  x.textAlign="center"; x.fillStyle=gold; x.font='700 26px Figtree, sans-serif'; x.fillText("C E N A   D E   N A V I D A D", W/2, P+50);
+  x.fillStyle=red; x.font='92px Sacramento, cursive'; x.fillText("Peteirada Navideña", W/2, P+150);
+  x.fillStyle=muted; x.font='600 28px Figtree, sans-serif'; x.fillText("Sábado 19 de diciembre · Resumen de apuntados", W/2, P+205);
+  const tiles=[[t.personas,"personas"],[t.mesas,"mesas"],[t.sillas,"sillas"],[t.bancos,"bancos"],[t.asientos,"asientos"]];
+  const tw=(W-2*P-4*16)/5; let y=P+250;
+  tiles.forEach(([v,l],i)=>{ const tx=P+i*(tw+16); x.fillStyle=i===0?red:"#fff"; x.strokeStyle=i===0?red:"#e3d6bd"; x.lineWidth=2;
+    x.beginPath(); x.roundRect(tx,y,tw,190,22); x.fill(); x.stroke();
+    x.fillStyle=i===0?"#fff":pine; x.font='86px "Young Serif", Georgia, serif'; x.fillText(String(v), tx+tw/2, y+112);
+    x.fillStyle=i===0?"#fbe3c4":muted; x.font='700 25px Figtree, sans-serif'; x.fillText(l.toUpperCase(), tx+tw/2, y+158); });
+  x.fillStyle=muted; x.font='500 22px Figtree, sans-serif'; x.fillText("Asientos = sillas + bancos de 3", W/2, y+228);
+  y+=290; x.textAlign="left";
+  if(!list.length){ x.fillStyle=muted; x.font='30px Figtree, sans-serif'; x.fillText("Todavía no se ha apuntado nadie.", P, y+40); y+=80; }
+  list.forEach(r=>{ const ps=r.personas||[], m=ps.length-1+(+r.extra||0), tot=m+1;
+    x.strokeStyle="#e3d6bd"; x.lineWidth=2; x.beginPath(); x.moveTo(P,y); x.lineTo(W-P,y); x.stroke();
+    x.fillStyle=ink; x.font='40px "Young Serif", Georgia, serif'; const nm=ps[0]||r.nombre||"Sin nombre"; x.fillText(nm, P, y+56);
+    const nw=x.measureText(nm).width; if(m>0){ x.fillStyle=muted; x.font='500 28px Figtree, sans-serif'; x.fillText("  y "+(m===1?"una persona más":m+" personas más"), P+nw, y+56); }
+    x.textAlign="right"; x.fillStyle=pine; x.font='44px "Young Serif", Georgia, serif'; x.fillText(String(tot), W-P, y+58); x.textAlign="left";
+    const tags=[r.mesas?r.mesas+" mesa"+(r.mesas>1?"s":""):"", r.sillas?r.sillas+" silla"+(r.sillas>1?"s":""):"", r.bancos?r.bancos+" banco"+(r.bancos>1?"s":""):""].filter(Boolean);
+    if(tags.length){ let tx=P; x.font='700 24px Figtree, sans-serif'; tags.forEach(g=>{ const s="Trae "+g, w=x.measureText(s).width+32; x.fillStyle="#f6ecd6"; x.beginPath(); x.roundRect(tx,y+80,w,40,20); x.fill(); x.fillStyle=gold; x.fillText(s, tx+16, y+108); tx+=w+12; }); }
+    y+=rowH(r); });
+  x.textAlign="center"; x.fillStyle=gold; x.font='54px Allison, cursive'; x.fillText("Peteiro", W/2, H-70);
+  const blob=await new Promise(res=>c.toBlob(res,"image/png")); const name="Peteirada-apuntados.png";
+  try{ const f=new File([blob],name,{type:"image/png"}); if(navigator.canShare && navigator.canShare({files:[f]})){ await navigator.share({files:[f], title:"Peteirada · apuntados"}); return; } }catch(e){ if(e && e.name==="AbortError") return; }
+  const u=URL.createObjectURL(blob), a=document.createElement("a"); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),4000);
+});
 
 renderAll();
 </script>
