@@ -17,7 +17,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>window.PETEIRADA_FIREBASE = {"apiKey":"AIzaSyC4NSC0OmccfTWYhtx0CA1hTLd-nA58FU4","authDomain":"peteirada.firebaseapp.com","projectId":"peteirada","storageBucket":"peteirada.firebasestorage.app","messagingSenderId":"69304947720","appId":"1:69304947720:web:69d54c0917199898cb2dbd"};</script>
-<script>(function(){ var BUILD="20261215185843";
+<script>(function(){ var BUILD="20261215191828";
   function check(){ try{ fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){ return r.ok?r.text():""; }).then(function(v){ v=(v||"").trim(); if(!v||v===BUILD) return; var u=new URL(location.href); if(u.searchParams.get("v")===v) return; u.searchParams.set("v",v); location.replace(u.toString()); }).catch(function(){}); }catch(e){} }
   check(); document.addEventListener("visibilitychange",function(){ if(document.visibilityState==="visible") check(); });
 })();</script>
@@ -1144,6 +1144,7 @@ function normalize(){
   state.added=state.added||[]; if(!state.added.includes("seed-luis-juan")){ state.added.push("seed-luis-juan"); state.rsvpManual=state.rsvpManual||[]; state.rsvpManual.push({id:"mluis",personas:["Luis"],extra:3,mesas:0,sillas:0,bancos:0,tinto:0,blanco:0},{id:"mjuan",personas:["Juan"],extra:1,mesas:0,sillas:0,bancos:0,tinto:0,blanco:0}); window.__mig=true; }
   if(!state.added.includes("luis-mob")){ state.added.push("luis-mob"); const L=(state.rsvpManual||[]).find(r=>r.id==="mluis"); if(L){ L.mesas=1; L.bancos=2; } window.__mig=true; }
   if(!state.added.includes("seed-jose")){ state.added.push("seed-jose"); state.rsvpManual=state.rsvpManual||[]; state.rsvpManual.push({id:"mjose",personas:["Jose"],extra:5,mesas:0,sillas:0,bancos:0,tinto:0,blanco:0}); window.__mig=true; }
+  if(!state.added.includes("del-jose")){ state.added.push("del-jose"); state.rsvpManual=(state.rsvpManual||[]).filter(r=>r.id!=="mjose"); window.__mig=true; }
   ["carrilleras"].forEach(id=>{ if(!state.added.includes(id)){ state.added.push(id); if(state.sel && !state.sel.includes(id)) state.sel.push(id); window.__mig=true; } });
   DRINKS.forEach(d=>{ if(!state.drinks[d.k]) state.drinks[d.k]={on:!d.off,pp:d.pp}; });
   MENAJE.forEach(m=>{ if(!state.menaje[m.k]) state.menaje[m.k]={on:true,pp:m.pp}; });
