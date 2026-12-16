@@ -17,7 +17,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>window.PETEIRADA_FIREBASE = {"apiKey":"AIzaSyC4NSC0OmccfTWYhtx0CA1hTLd-nA58FU4","authDomain":"peteirada.firebaseapp.com","projectId":"peteirada","storageBucket":"peteirada.firebasestorage.app","messagingSenderId":"69304947720","appId":"1:69304947720:web:69d54c0917199898cb2dbd"};</script>
-<script>(function(){ var BUILD="20261215191828";
+<script>(function(){ var BUILD="20261216110046";
   function check(){ try{ fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){ return r.ok?r.text():""; }).then(function(v){ v=(v||"").trim(); if(!v||v===BUILD) return; var u=new URL(location.href); if(u.searchParams.get("v")===v) return; u.searchParams.set("v",v); location.replace(u.toString()); }).catch(function(){}); }catch(e){} }
   check(); document.addEventListener("visibilitychange",function(){ if(document.visibilityState==="visible") check(); });
 })();</script>
@@ -914,6 +914,34 @@ const DISHES = [
   steps:["Mezcla el queso crema con unas gotas de limón y una pizca de pimienta.","Abre los croissants por un lado sin llegar a partirlos del todo.","Unta el interior con la crema de queso y mete una loncha de salmón doblada.","Colócalos en bandejas y guárdalos tapados en la nevera hasta servir."],
   tip:"Si los calentáis 3 minutos en el horno antes de rellenar, quedan más crujientes. Rellenarlos como mucho 2 horas antes para que no se ablanden. En el vídeo llevan pepino: nosotros los hacemos sin pepino."},
 
+ {id:"empatun",c:"entrantes",name:"Empanada de atún",chic:"Empanada gallega de atún, con sofrito de cebolla y pimiento",time:"1 h 45 min (con reposo)",
+  ings:[
+   {k:"harinaemp",n:"Harina de trigo (masa de empanada)",q:0.17,u:"kg",s:"Despensa"},
+   {k:"levadura",n:"Levadura fresca (pastillas de 25 g)",q:0.3,u:"ud",s:"Despensa"},
+   {k:"aceite",n:"Aceite de oliva virgen extra",q:0.05,u:"L",s:"Despensa"},
+   {k:"cebolla",n:"Cebollas",q:1,u:"ud",s:"Frutería"},
+   {k:"pimrojo",n:"Pimientos rojos",q:0.33,u:"ud",s:"Frutería"},
+   {k:"pimverde",n:"Pimientos verdes",q:0.33,u:"ud",s:"Frutería"},
+   {k:"tomate",n:"Tomate frito",q:70,u:"g",s:"Despensa"},
+   {k:"atunemp",n:"Atún en aceite",q:130,u:"g",s:"Despensa"},
+   {k:"huevo",n:"Huevos",q:1,u:"ud",s:"Huevos"},
+   {k:"pimdulce",n:"Pimentón dulce",q:1,u:"bote",s:"Despensa",fixed:true}],
+  steps:["Masa: por cada empanada disuelve una pastilla de levadura en 200 ml de agua tibia, mézclala con 500 g de harina, una pizca de sal y un buen chorro del aceite del sofrito. Amasa 10 minutos y déjala reposar tapada 1 hora.","Relleno: pocha a fuego lento la cebolla y los pimientos en tiras con aceite, unos 25-30 minutos. Al final añade el tomate frito y una cucharadita de pimentón.","Escurre el atún y mézclalo con el sofrito y con los huevos cocidos picados (deja uno crudo por empanada para pintar).","Unta la bandeja del horno con aceite del sofrito, estira la mitad de la masa muy fina, reparte el relleno y tápalo con la otra mitad. Sella los bordes con un repulgo y haz un agujero en el centro.","Pinta con huevo batido y hornea a 190 °C unos 35-40 minutos, hasta que esté bien dorada."],
+  tip:"Una empanada de bandeja da para unas 12 raciones de picoteo. Se puede hacer la víspera y se toma templada o fría; si preferís, marcadla como «encargar fuera» y que la haga la panadería."},
+
+ {id:"empbacalao",c:"entrantes",name:"Empanada de bacalao",chic:"Empanada gallega de bacalao, con cebolla pochada y pimiento rojo",time:"1 h 45 min (más desalar)",
+  ings:[
+   {k:"harinaemp",n:"Harina de trigo (masa de empanada)",q:0.17,u:"kg",s:"Despensa"},
+   {k:"levadura",n:"Levadura fresca (pastillas de 25 g)",q:0.3,u:"ud",s:"Despensa"},
+   {k:"aceite",n:"Aceite de oliva virgen extra",q:0.05,u:"L",s:"Despensa"},
+   {k:"bacalaoemp",n:"Bacalao desalado (desmigado o en lomos)",q:0.13,u:"kg",s:"Pescadería"},
+   {k:"cebolla",n:"Cebollas",q:1.3,u:"ud",s:"Frutería"},
+   {k:"pimrojo",n:"Pimientos rojos",q:0.33,u:"ud",s:"Frutería"},
+   {k:"huevo",n:"Huevos (para pintar)",q:0.33,u:"ud",s:"Huevos"},
+   {k:"pimdulce",n:"Pimentón dulce",q:1,u:"bote",s:"Despensa",fixed:true}],
+  steps:["Si el bacalao no viene desalado, ponlo en agua fría 36-48 horas, cambiando el agua 3 o 4 veces. Escúrrelo y desmígalo quitando pieles y espinas.","Masa: por cada empanada disuelve una pastilla de levadura en 200 ml de agua tibia, mézclala con 500 g de harina, una pizca de sal y un buen chorro del aceite del sofrito. Amasa 10 minutos y déjala reposar tapada 1 hora.","Relleno: pocha la cebolla en tiras y el pimiento rojo con bastante aceite a fuego muy lento, unos 40 minutos, hasta que quede dulce. Añade una cucharadita de pimentón y, en los últimos 5 minutos, el bacalao desmigado.","Unta la bandeja del horno con aceite del sofrito, estira la mitad de la masa muy fina, reparte el relleno y tápalo con la otra mitad. Sella los bordes con un repulgo y haz un agujero en el centro.","Pinta con huevo batido y hornea a 190 °C unos 35-40 minutos, hasta que esté bien dorada."],
+  tip:"La tradicional de Galicia lleva un puñado de pasas en el relleno: añadidlas si os gustan. Se puede hacer la víspera o encargar a la panadería."},
+
  {id:"chorizos",c:"fuego",name:"Chorizos al vino blanco",chic:"Chorizo de matanza guisado lentamente al vino blanco Godello",time:"30 min",
   ings:[
    {k:"chorizo",n:"Chorizo fresco para cocinar",q:0.24,u:"kg",s:"Carnicería"},
@@ -1109,6 +1137,7 @@ const TASKS = [
  {id:"mejillonenc",d:"2026-12-14",title:"Encargar el mejillón en la pescadería para el sábado",dish:"mejillones"},
  {id:"laconbuy",d:"2026-12-16",title:"Comprar el lacón y ponerlo a desalar (48 h, cambiando el agua)",dish:"lacon"},
  {id:"frescos",d:"2026-12-17",title:"Compra de frescos: carne, verdura, fruta, huevos y quesos"},
+ {id:"empanadas",d:"2026-12-18",title:"Hacer (o recoger) las empanadas de atún y de bacalao",dish:"empatun"},
  {id:"carrilleras",d:"2026-12-18",title:"Guisar las carrilleras al vino tinto y guardarlas en su salsa",dish:"carrilleras"},
  {id:"pimientos",d:"2026-12-18",title:"Asar y pelar los pimientos rojos de las carrilleras",dish:"carrilleras"},
  {id:"caldeiro",d:"2026-12-18",title:"Cocer la carne ó caldeiro y guardarla en su caldo",dish:"caldeiro"},
@@ -1145,6 +1174,7 @@ function normalize(){
   if(!state.added.includes("luis-mob")){ state.added.push("luis-mob"); const L=(state.rsvpManual||[]).find(r=>r.id==="mluis"); if(L){ L.mesas=1; L.bancos=2; } window.__mig=true; }
   if(!state.added.includes("seed-jose")){ state.added.push("seed-jose"); state.rsvpManual=state.rsvpManual||[]; state.rsvpManual.push({id:"mjose",personas:["Jose"],extra:5,mesas:0,sillas:0,bancos:0,tinto:0,blanco:0}); window.__mig=true; }
   if(!state.added.includes("del-jose")){ state.added.push("del-jose"); state.rsvpManual=(state.rsvpManual||[]).filter(r=>r.id!=="mjose"); window.__mig=true; }
+  ["empatun","empbacalao"].forEach(id=>{ if(!state.added.includes(id)){ state.added.push(id); if(state.sel && !state.sel.includes(id)) state.sel.push(id); window.__mig=true; } });
   ["carrilleras"].forEach(id=>{ if(!state.added.includes(id)){ state.added.push(id); if(state.sel && !state.sel.includes(id)) state.sel.push(id); window.__mig=true; } });
   DRINKS.forEach(d=>{ if(!state.drinks[d.k]) state.drinks[d.k]={on:!d.off,pp:d.pp}; });
   MENAJE.forEach(m=>{ if(!state.menaje[m.k]) state.menaje[m.k]={on:true,pp:m.pp}; });
