@@ -17,7 +17,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>window.PETEIRADA_FIREBASE = {"apiKey":"AIzaSyC4NSC0OmccfTWYhtx0CA1hTLd-nA58FU4","authDomain":"peteirada.firebaseapp.com","projectId":"peteirada","storageBucket":"peteirada.firebasestorage.app","messagingSenderId":"69304947720","appId":"1:69304947720:web:69d54c0917199898cb2dbd"};</script>
-<script>(function(){ var BUILD="20261216232335";
+<script>(function(){ var BUILD="20261216232433";
   function check(){ try{ fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){ return r.ok?r.text():""; }).then(function(v){ v=(v||"").trim(); if(!v||v===BUILD) return; var u=new URL(location.href); if(u.searchParams.get("v")===v) return; u.searchParams.set("v",v); location.replace(u.toString()); }).catch(function(){}); }catch(e){} }
   check(); document.addEventListener("visibilitychange",function(){ if(document.visibilityState==="visible") check(); });
 })();</script>
@@ -913,7 +913,7 @@ const DISHES = [
   steps:["Abre los croissants por un lado sin llegar a partirlos del todo.","Mete en cada uno media loncha de jamón y media de queso, dobladas para que quepan.","Colócalos en bandejas y guárdalos tapados en la nevera hasta servir.","Si os gustan calentitos, mételos 3-4 minutos en el horno a 180 °C justo antes de sacarlos, para que el queso se funda un poco."],
   tip:"Rellenadlos como mucho 2 horas antes para que no se ablanden."},
 
- {id:"volovanes",c:"entrantes",name:"Volovanes de camarones y piquillo",chic:"Volovanes de camarones y pimiento del piquillo con mayonesa casera de lima",time:"30 min",
+ {id:"volovanes",c:"entrantes",name:"Volovanes de camarones y piquillo",chic:"Volovanes de camarones y pimiento del piquillo con mayonesa de lima",time:"30 min",
   ings:[
    {k:"volovan",n:"Volovanes de hojaldre (ya hechos)",q:4,u:"ud",s:"Panadería y masas"},
    {k:"camarones",n:"Camarones cocidos (o gamba pequeña pelada)",q:0.12,u:"kg",s:"Pescadería y conservas"},
