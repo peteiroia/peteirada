@@ -17,7 +17,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>window.PETEIRADA_FIREBASE = {"apiKey":"AIzaSyC4NSC0OmccfTWYhtx0CA1hTLd-nA58FU4","authDomain":"peteirada.firebaseapp.com","projectId":"peteirada","storageBucket":"peteirada.firebasestorage.app","messagingSenderId":"69304947720","appId":"1:69304947720:web:69d54c0917199898cb2dbd"};</script>
-<script>(function(){ var BUILD="20261216231829";
+<script>(function(){ var BUILD="20261216231935";
   function check(){ try{ fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){ return r.ok?r.text():""; }).then(function(v){ v=(v||"").trim(); if(!v||v===BUILD) return; var u=new URL(location.href); if(u.searchParams.get("v")===v) return; u.searchParams.set("v",v); location.replace(u.toString()); }).catch(function(){}); }catch(e){} }
   check(); document.addEventListener("visibilitychange",function(){ if(document.visibilityState==="visible") check(); });
 })();</script>
@@ -1038,22 +1038,21 @@ const DISHES = [
   steps:["Encárgala en vuestra panadería de confianza con al menos una semana de antelación, diciendo para cuántas personas es.","Recógela el mismo día o la víspera y guárdala tapada en un sitio fresco.","Justo antes de servir, espolvorea un poco de azúcar glas por encima.","Córtala en cuadrados pequeños en la misma mesa, que es parte del espectáculo."],
   tip:"Una larpeira gigante suele dar para unas 25-30 raciones de postre si hay más dulces en la mesa."},
 
- {id:"postres",c:"dulce",name:"Postres navideños",chic:"Bandeja de dulces de Navidad: turrones, polvorones y bombones",time:"10 min de montaje",
+ {id:"postres",c:"dulce",name:"Selección de chocolates y bombones",chic:"Selección de bombones y chocolates, para endulzar la sobremesa",time:"10 min de montaje",
   ings:[
-   {k:"turronduro",n:"Turrón duro (tableta 250 g)",q:0.2,u:"tabletas",s:"Despensa"},
-   {k:"turronblando",n:"Turrón blando (tableta 250 g)",q:0.2,u:"tabletas",s:"Despensa"},
-   {k:"polvorones",n:"Polvorones y mantecados",q:80,u:"g",s:"Despensa"},
-   {k:"bombones",n:"Bombones",q:50,u:"g",s:"Despensa"},
-   {k:"mazapanes",n:"Figuritas de mazapán",q:30,u:"g",s:"Despensa"}],
-  steps:["Corta los turrones en barritas de un bocado con un cuchillo grande.","Reparte en varias bandejas para que haya una cerca de cada zona de la mesa.","Coloca los polvorones con su papel y los bombones en los huecos."],
-  tip:"El turrón duro se corta mejor con el cuchillo caliente: pásalo por agua hirviendo y sécalo antes de cada corte."},
+   {k:"bombones",n:"Bombones surtidos (cajas variadas)",q:120,u:"g",s:"Despensa"},
+   {k:"chocnegro",n:"Chocolate negro 70 % (tableta 100 g)",q:0.3,u:"tabletas",s:"Despensa"},
+   {k:"chocleche",n:"Chocolate con leche y almendras (tableta 150 g)",q:0.25,u:"tabletas",s:"Despensa"},
+   {k:"trufas",n:"Trufas de cacao",q:40,u:"g",s:"Despensa"}],
+  steps:["Saca los bombones de sus cajas y mézclalos por sabores, para que cada bandeja tenga un poco de todo.","Parte las tabletas de chocolate en onzas de un bocado y colócalas en abanico.","Reparte en varias bandejas o tablas, una cerca de cada zona de la mesa, con las trufas en los huecos.","Sácalas junto con el café: el chocolate negro va de lujo con el descafeinado de pota."],
+  tip:"Guardadlos en sitio fresco y sacadlos al servir; si en el garaje hay estufa, que no estén cerca o se derretirán."},
 
- {id:"cafe",c:"sobremesa",name:"Café de pota",chic:"Café de pota a la antigua, sin cafeína, con gotas de aguardiente de Carballotorto",time:"15 min",
+ {id:"cafe",c:"sobremesa",name:"Descafeinado de pota",chic:"Descafeinado de pota a la antigua, con gotas de aguardiente de Carballotorto",time:"15 min",
   ings:[
    {k:"descafeinado",n:"Café descafeinado molido",q:40,u:"g",s:"Despensa"},
    {k:"leche",n:"Leche",q:0.2,u:"L",s:"Quesos y lácteos"},
    {k:"sobres",n:"Azúcar y sacarina en sobres",q:5,u:"ud",s:"Despensa"},
-   {k:"gotas",n:"Aguardiente de Carballotorto (para las gotas del café)",q:0.04,u:"L",s:"Bebidas"}],
+   {k:"gotas",n:"Aguardiente de Carballotorto (para las gotas del descafeinado)",q:0.04,u:"L",s:"Bebidas"}],
   steps:["Calienta el agua en una pota (unos 150 ml por taza) hasta que rompa a hervir.","Apaga el fuego, echa el café molido (unos 10 g por taza) y remueve bien.","Tapa y deja reposar 4 minutos.","Echa un chorrito de agua fría para que el poso baje al fondo.","Sirve colando con un colador fino.","Pon en la mesa una botella de aguardiente de Carballotorto para que cada uno le eche sus gotas."],
   tip:"Hazlo en dos potas medianas mejor que en una enorme: se controla mejor y el poso baja antes."},
 
@@ -1151,7 +1150,7 @@ const TASKS = [
  {id:"vino",d:"2026-11-27",title:"Embotellar y etiquetar el vino Peteirada",cond:()=>state.drinks.tinto.on||state.drinks.branco.on},
  {id:"compraseca",d:"2026-12-05",title:"Comprar bebidas, menaje desechable y despensa que no caduca"},
  {id:"orujo",d:"2026-12-05",title:"Conseguir el aguardiente de Carballotorto (queimada y gotas del café)",dish:"queimada"},
- {id:"dulces",d:"2026-12-05",title:"Comprar turrones, polvorones y bombones",dish:"postres"},
+ {id:"dulces",d:"2026-12-05",title:"Comprar los bombones y chocolates",dish:"postres"},
  {id:"butano",d:"2026-12-12",title:"Comprobar que las bombonas están llenas y los fuegos funcionan"},
  {id:"manteles",d:"2026-12-12",title:"Lavar y planchar manteles y servilletas de tela"},
  {id:"mejillonenc",d:"2026-12-14",title:"Encargar el mejillón en la pescadería para el sábado",dish:"mejillones"},
@@ -1176,10 +1175,10 @@ const TASKS = [
  {id:"quesos",d:"2026-12-19",t:"Tarde",title:"Sacar los quesos 1 h antes y montar las tablas",dish:"quesos"},
  {id:"calentar",d:"2026-12-19",t:"Cena",title:"Hornear los hojaldres y calentar los platos calientes en su caldo",cond:()=>["hojaldre","caldeiro","carrilleras","lacon","chorizos"].some(id=>state.sel.includes(id))},
  {id:"vapor",d:"2026-12-19",t:"Cena",title:"Abrir los mejillones al vapor en tandas",dish:"mejillones"},
- {id:"cafe",d:"2026-12-19",t:"Sobremesa",title:"Preparar el café de pota descafeinado",dish:"cafe"},
+ {id:"cafe",d:"2026-12-19",t:"Sobremesa",title:"Preparar el descafeinado de pota",dish:"cafe"},
  {id:"queimada",d:"2026-12-19",t:"Sobremesa",title:"Queimada y conxuro",dish:"queimada"}
 ];
-const DEFAULT_VIDEOS = {huevos:"https://youtube.com/shorts/DTqcpBCSxhk", hojaldre:"https://youtube.com/shorts/exZhUA5spTQ", chorizos:"https://youtube.com/shorts/mZlsV7bUdTM", caldeiro:"https://youtube.com/shorts/00YJFwrSce8", quesos:"https://youtube.com/shorts/FJOLBfS40XA", fruta:"https://youtube.com/shorts/V0QfQA9ARec", larpeira:"https://youtube.com/shorts/NLHTdjjd_1c", postres:"https://youtube.com/shorts/aUJ4lfXpd60", cafe:"https://youtube.com/shorts/MdLuZb3gj9Y", queimada:"https://youtube.com/shorts/N3cO80UNoV8"};
+const DEFAULT_VIDEOS = {huevos:"https://youtube.com/shorts/DTqcpBCSxhk", hojaldre:"https://youtube.com/shorts/exZhUA5spTQ", chorizos:"https://youtube.com/shorts/mZlsV7bUdTM", caldeiro:"https://youtube.com/shorts/00YJFwrSce8", quesos:"https://youtube.com/shorts/FJOLBfS40XA", fruta:"https://youtube.com/shorts/V0QfQA9ARec", larpeira:"https://youtube.com/shorts/NLHTdjjd_1c", postres:"", cafe:"https://youtube.com/shorts/MdLuZb3gj9Y", queimada:"https://youtube.com/shorts/N3cO80UNoV8"};
 const LS = "peteirada-2026-v3";
 const SHARED = ["rsvpHidden","added","chatHidden","videos","base","wineGoal","show","welcome","autoGuests","testUrl","rsvpManual","guests","sel","done","stock","ov","custom","fruits","drinks","menaje","people","who","enc","encDone","mob","eq","eqCustom","tasks","taskCustom","pinHash"];
 let state = {guests:50, sel:DISHES.map(d=>d.id), done:[], stock:{}, ov:{}, custom:{},
@@ -1195,6 +1194,7 @@ function normalize(){
   if(!state.added.includes("seed-jose")){ state.added.push("seed-jose"); state.rsvpManual=state.rsvpManual||[]; state.rsvpManual=state.rsvpManual.filter(r=>r.id!=="mjose"); state.rsvpManual.push({id:"mjose",personas:["Jose"],extra:5,mesas:0,sillas:0,bancos:0,tinto:0,blanco:0}); window.__mig=true; }
   if(!state.added.includes("del-jose")){ state.added.push("del-jose"); state.rsvpManual=(state.rsvpManual||[]).filter(r=>r.id!=="mjose"); window.__mig=true; }
   if(state.videos && state.videos.croissant==="https://youtube.com/shorts/bfxTcfU_-xc") delete state.videos.croissant;
+  if(state.videos && state.videos.postres==="https://youtube.com/shorts/aUJ4lfXpd60") delete state.videos.postres;
   ["volovanes","tosta","empatun","empbacalao"].forEach(id=>{ if(!state.added.includes(id)){ state.added.push(id); if(state.sel && !state.sel.includes(id)) state.sel.push(id); window.__mig=true; } });
   ["carrilleras"].forEach(id=>{ if(!state.added.includes(id)){ state.added.push(id); if(state.sel && !state.sel.includes(id)) state.sel.push(id); window.__mig=true; } });
   DRINKS.forEach(d=>{ if(!state.drinks[d.k]) state.drinks[d.k]={on:!d.off,pp:d.pp}; });
@@ -1398,7 +1398,7 @@ function renderTop(){
   const drinkNames = [state.drinks.tinto.on||state.drinks.branco.on?"Vino Peteirada tinto y blanco":"", state.drinks.cerveza.on||state.drinks.cervezasin.on?"cerveza":"", state.drinks.cola.on||state.drinks.naranjada.on||state.drinks.zumo.on?"refrescos":"", state.drinks.agua.on?"agua":"", (state.sel.includes("queimada")||state.sel.includes("cafe"))?"aguardiente de Carballotorto":""].filter(Boolean);
   document.getElementById("menuList").innerHTML = (groups.length ? groups.map(g=>`<div class="course"><h3>${g.c.n}</h3>${g.ds.map(d=>`<div class="dish">${esc(d.chic)}</div>`).join("")}</div>`).join("") : `<div class="dish"><small>Elige los platos más abajo para crear el menú</small></div>`)
     + (anyDrink && drinkNames.length ? `<div class="course"><h3>Bodega</h3><div class="dish">${esc(drinkNames.join(", ").replace(/, ([^,]*)$/," y $1"))}</div></div>` : "")
-    + ((state.sel.includes("queimada")||state.sel.includes("cafe")) ? `<p class="mnote">La queimada y las gotas del café llevan aguardiente destilado ilegalmente en Carballotorto.</p>` : "");
+    + ((state.sel.includes("queimada")||state.sel.includes("cafe")) ? `<p class="mnote">La queimada y las gotas del descafeinado llevan aguardiente destilado ilegalmente en Carballotorto.</p>` : "");
 }
 
 function ingRow(d,i){
