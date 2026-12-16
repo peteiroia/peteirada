@@ -17,7 +17,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>window.PETEIRADA_FIREBASE = {"apiKey":"AIzaSyC4NSC0OmccfTWYhtx0CA1hTLd-nA58FU4","authDomain":"peteirada.firebaseapp.com","projectId":"peteirada","storageBucket":"peteirada.firebasestorage.app","messagingSenderId":"69304947720","appId":"1:69304947720:web:69d54c0917199898cb2dbd"};</script>
-<script>(function(){ var BUILD="20261216232227";
+<script>(function(){ var BUILD="20261216232335";
   function check(){ try{ fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){ return r.ok?r.text():""; }).then(function(v){ v=(v||"").trim(); if(!v||v===BUILD) return; var u=new URL(location.href); if(u.searchParams.get("v")===v) return; u.searchParams.set("v",v); location.replace(u.toString()); }).catch(function(){}); }catch(e){} }
   check(); document.addEventListener("visibilitychange",function(){ if(document.visibilityState==="visible") check(); });
 })();</script>
@@ -1395,7 +1395,7 @@ function renderTop(){
     return `<button type="button" class="pick" id="chip-${d.id}" data-id="${d.id}" aria-pressed="${on}"><span class="ck" aria-hidden="true">✓</span><span><b>${esc(d.name)}</b><small>${esc(d.chic)}</small></span></button>`; }).join("")}</div></div>`).join("");
   const anyDrink = DRINKS.some(d=>state.drinks[d.k].on);
   const groups = COURSES.map(c=>({c, ds:DISHES.filter(d=>d.c===c.id && state.sel.includes(d.id))})).filter(g=>g.ds.length);
-  const drinkNames = [state.drinks.tinto.on||state.drinks.branco.on?"Vino Peteirada tinto y blanco":"", state.drinks.cerveza.on||state.drinks.cervezasin.on?"cerveza":"", state.drinks.cola.on||state.drinks.naranjada.on||state.drinks.zumo.on?"refrescos":"", state.drinks.agua.on?"agua":"", state.sel.includes("queimada")?"aguardiente de Carballotorto":""].filter(Boolean);
+  const drinkNames = [state.drinks.tinto.on||state.drinks.branco.on?"Vino tinto y blanco":"", state.drinks.cerveza.on||state.drinks.cervezasin.on?"cerveza":"", state.drinks.cola.on||state.drinks.naranjada.on||state.drinks.zumo.on?"refrescos":"", state.drinks.agua.on?"agua":"", state.sel.includes("queimada")?"aguardiente de Carballotorto":""].filter(Boolean);
   document.getElementById("menuList").innerHTML = (groups.length ? groups.map(g=>`<div class="course"><h3>${g.c.n}</h3>${g.ds.map(d=>`<div class="dish">${esc(d.chic)}</div>`).join("")}</div>`).join("") : `<div class="dish"><small>Elige los platos más abajo para crear el menú</small></div>`)
     + (anyDrink && drinkNames.length ? `<div class="course"><h3>Bodega</h3><div class="dish">${esc(drinkNames.join(", ").replace(/, ([^,]*)$/," y $1"))}</div></div>` : "")
     + (state.sel.includes("queimada") ? `<p class="mnote">La queimada lleva aguardiente destilado ilegalmente en Carballotorto.</p>` : "");
