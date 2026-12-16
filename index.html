@@ -17,7 +17,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>window.PETEIRADA_FIREBASE = {"apiKey":"AIzaSyC4NSC0OmccfTWYhtx0CA1hTLd-nA58FU4","authDomain":"peteirada.firebaseapp.com","projectId":"peteirada","storageBucket":"peteirada.firebasestorage.app","messagingSenderId":"69304947720","appId":"1:69304947720:web:69d54c0917199898cb2dbd"};</script>
-<script>(function(){ var BUILD="20261216232157";
+<script>(function(){ var BUILD="20261216232227";
   function check(){ try{ fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){ return r.ok?r.text():""; }).then(function(v){ v=(v||"").trim(); if(!v||v===BUILD) return; var u=new URL(location.href); if(u.searchParams.get("v")===v) return; u.searchParams.set("v",v); location.replace(u.toString()); }).catch(function(){}); }catch(e){} }
   check(); document.addEventListener("visibilitychange",function(){ if(document.visibilityState==="visible") check(); });
 })();</script>
@@ -1048,13 +1048,12 @@ const DISHES = [
   steps:["Saca los bombones de sus cajas y mézclalos por sabores, para que cada bandeja tenga un poco de todo.","Parte las tabletas de chocolate en onzas de un bocado y colócalas en abanico.","Reparte en varias bandejas o tablas, una cerca de cada zona de la mesa, con las trufas en los huecos.","Sácalas junto con el café: el chocolate negro va de lujo con el descafeinado de pota."],
   tip:"Guardadlos en sitio fresco y sacadlos al servir; si en el garaje hay estufa, que no estén cerca o se derretirán."},
 
- {id:"cafe",c:"sobremesa",name:"Descafeinado de pota",chic:"Descafeinado de pota a la antigua, con gotas de aguardiente de Carballotorto",time:"15 min",
+ {id:"cafe",c:"sobremesa",name:"Descafeinado de pota",chic:"Descafeinado de pota a la antigua",time:"15 min",
   ings:[
    {k:"descafeinado",n:"Café descafeinado molido",q:40,u:"g",s:"Despensa"},
    {k:"leche",n:"Leche",q:0.2,u:"L",s:"Quesos y lácteos"},
-   {k:"sobres",n:"Azúcar y sacarina en sobres",q:5,u:"ud",s:"Despensa"},
-   {k:"gotas",n:"Aguardiente de Carballotorto (para las gotas del descafeinado)",q:0.04,u:"L",s:"Bebidas"}],
-  steps:["Calienta el agua en una pota (unos 150 ml por taza) hasta que rompa a hervir.","Apaga el fuego, echa el café molido (unos 10 g por taza) y remueve bien.","Tapa y deja reposar 4 minutos.","Echa un chorrito de agua fría para que el poso baje al fondo.","Sirve colando con un colador fino.","Pon en la mesa una botella de aguardiente de Carballotorto para que cada uno le eche sus gotas."],
+   {k:"sobres",n:"Azúcar y sacarina en sobres",q:5,u:"ud",s:"Despensa"}],
+  steps:["Calienta el agua en una pota (unos 150 ml por taza) hasta que rompa a hervir.","Apaga el fuego, echa el café molido (unos 10 g por taza) y remueve bien.","Tapa y deja reposar 4 minutos.","Echa un chorrito de agua fría para que el poso baje al fondo.","Sirve colando con un colador fino."],
   tip:"Hazlo en dos potas medianas mejor que en una enorme: se controla mejor y el poso baja antes."},
 
  {id:"queimada",c:"sobremesa",name:"Queimada",chic:"Queimada de aguardiente de Carballotorto, con conxuro para espantar a las meigas",time:"El remate · 15 min de fuego",img:true,
@@ -1150,7 +1149,7 @@ const TASKS = [
  {id:"mobiliario",d:"2026-11-27",title:"Conseguir mesas, sillas y bancos plegables (prestados o de alquiler)"},
  {id:"vino",d:"2026-11-27",title:"Embotellar y etiquetar el vino Peteirada",cond:()=>state.drinks.tinto.on||state.drinks.branco.on},
  {id:"compraseca",d:"2026-12-05",title:"Comprar bebidas, menaje desechable y despensa que no caduca"},
- {id:"orujo",d:"2026-12-05",title:"Conseguir el aguardiente de Carballotorto (queimada y gotas del café)",dish:"queimada"},
+ {id:"orujo",d:"2026-12-05",title:"Conseguir el aguardiente de Carballotorto (para la queimada)",dish:"queimada"},
  {id:"dulces",d:"2026-12-05",title:"Comprar los bombones y chocolates",dish:"postres"},
  {id:"butano",d:"2026-12-12",title:"Comprobar que las bombonas están llenas y los fuegos funcionan"},
  {id:"manteles",d:"2026-12-12",title:"Lavar y planchar manteles y servilletas de tela"},
@@ -1396,10 +1395,10 @@ function renderTop(){
     return `<button type="button" class="pick" id="chip-${d.id}" data-id="${d.id}" aria-pressed="${on}"><span class="ck" aria-hidden="true">✓</span><span><b>${esc(d.name)}</b><small>${esc(d.chic)}</small></span></button>`; }).join("")}</div></div>`).join("");
   const anyDrink = DRINKS.some(d=>state.drinks[d.k].on);
   const groups = COURSES.map(c=>({c, ds:DISHES.filter(d=>d.c===c.id && state.sel.includes(d.id))})).filter(g=>g.ds.length);
-  const drinkNames = [state.drinks.tinto.on||state.drinks.branco.on?"Vino Peteirada tinto y blanco":"", state.drinks.cerveza.on||state.drinks.cervezasin.on?"cerveza":"", state.drinks.cola.on||state.drinks.naranjada.on||state.drinks.zumo.on?"refrescos":"", state.drinks.agua.on?"agua":"", (state.sel.includes("queimada")||state.sel.includes("cafe"))?"aguardiente de Carballotorto":""].filter(Boolean);
+  const drinkNames = [state.drinks.tinto.on||state.drinks.branco.on?"Vino Peteirada tinto y blanco":"", state.drinks.cerveza.on||state.drinks.cervezasin.on?"cerveza":"", state.drinks.cola.on||state.drinks.naranjada.on||state.drinks.zumo.on?"refrescos":"", state.drinks.agua.on?"agua":"", state.sel.includes("queimada")?"aguardiente de Carballotorto":""].filter(Boolean);
   document.getElementById("menuList").innerHTML = (groups.length ? groups.map(g=>`<div class="course"><h3>${g.c.n}</h3>${g.ds.map(d=>`<div class="dish">${esc(d.chic)}</div>`).join("")}</div>`).join("") : `<div class="dish"><small>Elige los platos más abajo para crear el menú</small></div>`)
     + (anyDrink && drinkNames.length ? `<div class="course"><h3>Bodega</h3><div class="dish">${esc(drinkNames.join(", ").replace(/, ([^,]*)$/," y $1"))}</div></div>` : "")
-    + ((state.sel.includes("queimada")||state.sel.includes("cafe")) ? `<p class="mnote">La queimada y las gotas del descafeinado llevan aguardiente destilado ilegalmente en Carballotorto.</p>` : "");
+    + (state.sel.includes("queimada") ? `<p class="mnote">La queimada lleva aguardiente destilado ilegalmente en Carballotorto.</p>` : "");
 }
 
 function ingRow(d,i){
