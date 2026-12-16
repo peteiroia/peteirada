@@ -17,7 +17,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>window.PETEIRADA_FIREBASE = {"apiKey":"AIzaSyC4NSC0OmccfTWYhtx0CA1hTLd-nA58FU4","authDomain":"peteirada.firebaseapp.com","projectId":"peteirada","storageBucket":"peteirada.firebasestorage.app","messagingSenderId":"69304947720","appId":"1:69304947720:web:69d54c0917199898cb2dbd"};</script>
-<script>(function(){ var BUILD="20261216110046";
+<script>(function(){ var BUILD="20261216231021";
   function check(){ try{ fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){ return r.ok?r.text():""; }).then(function(v){ v=(v||"").trim(); if(!v||v===BUILD) return; var u=new URL(location.href); if(u.searchParams.get("v")===v) return; u.searchParams.set("v",v); location.replace(u.toString()); }).catch(function(){}); }catch(e){} }
   check(); document.addEventListener("visibilitychange",function(){ if(document.visibilityState==="visible") check(); });
 })();</script>
@@ -1161,7 +1161,7 @@ const TASKS = [
 ];
 const DEFAULT_VIDEOS = {huevos:"https://youtube.com/shorts/DTqcpBCSxhk", croissant:"https://youtube.com/shorts/bfxTcfU_-xc", hojaldre:"https://youtube.com/shorts/exZhUA5spTQ", chorizos:"https://youtube.com/shorts/mZlsV7bUdTM", caldeiro:"https://youtube.com/shorts/00YJFwrSce8", quesos:"https://youtube.com/shorts/FJOLBfS40XA", fruta:"https://youtube.com/shorts/V0QfQA9ARec", larpeira:"https://youtube.com/shorts/NLHTdjjd_1c", postres:"https://youtube.com/shorts/aUJ4lfXpd60", cafe:"https://youtube.com/shorts/MdLuZb3gj9Y", queimada:"https://youtube.com/shorts/N3cO80UNoV8"};
 const LS = "peteirada-2026-v3";
-const SHARED = ["added","chatHidden","videos","base","wineGoal","show","welcome","autoGuests","testUrl","rsvpManual","guests","sel","done","stock","ov","custom","fruits","drinks","menaje","people","who","enc","encDone","mob","eq","eqCustom","tasks","taskCustom","pinHash"];
+const SHARED = ["rsvpHidden","added","chatHidden","videos","base","wineGoal","show","welcome","autoGuests","testUrl","rsvpManual","guests","sel","done","stock","ov","custom","fruits","drinks","menaje","people","who","enc","encDone","mob","eq","eqCustom","tasks","taskCustom","pinHash"];
 let state = {guests:50, sel:DISHES.map(d=>d.id), done:[], stock:{}, ov:{}, custom:{},
   fruits:["pina","fresa","uva","kiwi","mandarina"],
   drinks:Object.fromEntries(DRINKS.map(d=>[d.k,{on:!d.off,pp:d.pp}])),
@@ -1170,9 +1170,9 @@ let state = {guests:50, sel:DISHES.map(d=>d.id), done:[], stock:{}, ov:{}, custo
 try{ const s = JSON.parse(localStorage.getItem(LS)||"null"); if(s){ for(const key in s) state[key]=s[key]; } else { const o = JSON.parse(localStorage.getItem("peteirada-2026-v2")||"null"); if(o){ ["stock","fruits","menaje","done"].forEach(key=>{ if(o[key]) state[key]=o[key]; }); if(o.drinks) for(const k in o.drinks) if(state.drinks[k]) state.drinks[k]=o.drinks[k]; } } }catch(e){}
 try{ if(!localStorage.getItem(LS)) Object.assign(state, {"autoGuests": true, "custom": {}, "done": [], "drinks": {"agua": {"on": true, "pp": 0.5}, "branco": {"on": true, "pp": 0.18}, "cava": {"on": true, "pp": 0.17}, "cerveza": {"on": true, "pp": 1.2}, "cervezasin": {"on": true, "pp": 0.3}, "cola": {"on": true, "pp": 0.6}, "hielo": {"on": true, "pp": 0.3}, "licores": {"on": false, "pp": 0.04}, "naranjada": {"on": true, "pp": 0.4}, "tinto": {"on": true, "pp": 0.22}, "zumo": {"on": true, "pp": 0.15}}, "enc": {"larpeira": {"on": true, "sitio": ""}, "quesos": {"on": false, "sitio": ""}}, "encDone": [], "eq": {}, "eqCustom": [], "fruits": ["pina", "fresa", "uva", "kiwi", "mandarina", "platano", "arandano"], "guests": 55, "menaje": {"basura": {"on": true, "pp": 0.15}, "cocina": {"on": true, "pp": 0.1}, "copa": {"on": true, "pp": 2}, "cuchara": {"on": true, "pp": 1}, "cucharilla": {"on": true, "pp": 1.5}, "cuchillo": {"on": true, "pp": 1}, "platollano": {"on": true, "pp": 1.5}, "platopostre": {"on": true, "pp": 1}, "removedor": {"on": true, "pp": 1.2}, "servilleta": {"on": true, "pp": 4}, "tenedor": {"on": true, "pp": 2}, "vaso": {"on": true, "pp": 2}, "vasocafe": {"on": true, "pp": 1.2}}, "mob": {"bancos": 0, "mesas": 10, "plazasBanco": 3, "plazasMesa": 8}, "ov": {}, "people": [], "pinHash": "c0b0d62c0e3ce4cd9efebf0b440ac96cd505def49f02e4437455fb3048aa7738", "rsvpManual": [], "sel": ["quesos", "hojaldre", "huevos", "croissant", "chorizos", "caldeiro", "fruta", "larpeira", "postres", "cafe", "queimada"], "show": {}, "stock": {}, "taskCustom": [], "tasks": {}, "testUrl": "", "welcome": "", "who": {}}); }catch(e){}
 function normalize(){
-  state.added=state.added||[]; if(!state.added.includes("seed-luis-juan")){ state.added.push("seed-luis-juan"); state.rsvpManual=state.rsvpManual||[]; state.rsvpManual.push({id:"mluis",personas:["Luis"],extra:3,mesas:0,sillas:0,bancos:0,tinto:0,blanco:0},{id:"mjuan",personas:["Juan"],extra:1,mesas:0,sillas:0,bancos:0,tinto:0,blanco:0}); window.__mig=true; }
+  state.added=state.added||[]; if(!state.added.includes("seed-luis-juan")){ state.added.push("seed-luis-juan"); state.rsvpManual=state.rsvpManual||[]; state.rsvpManual=state.rsvpManual.filter(r=>r.id!=="mluis"&&r.id!=="mjuan"); state.rsvpManual.push({id:"mluis",personas:["Luis"],extra:3,mesas:0,sillas:0,bancos:0,tinto:0,blanco:0},{id:"mjuan",personas:["Juan"],extra:1,mesas:0,sillas:0,bancos:0,tinto:0,blanco:0}); window.__mig=true; }
   if(!state.added.includes("luis-mob")){ state.added.push("luis-mob"); const L=(state.rsvpManual||[]).find(r=>r.id==="mluis"); if(L){ L.mesas=1; L.bancos=2; } window.__mig=true; }
-  if(!state.added.includes("seed-jose")){ state.added.push("seed-jose"); state.rsvpManual=state.rsvpManual||[]; state.rsvpManual.push({id:"mjose",personas:["Jose"],extra:5,mesas:0,sillas:0,bancos:0,tinto:0,blanco:0}); window.__mig=true; }
+  if(!state.added.includes("seed-jose")){ state.added.push("seed-jose"); state.rsvpManual=state.rsvpManual||[]; state.rsvpManual=state.rsvpManual.filter(r=>r.id!=="mjose"); state.rsvpManual.push({id:"mjose",personas:["Jose"],extra:5,mesas:0,sillas:0,bancos:0,tinto:0,blanco:0}); window.__mig=true; }
   if(!state.added.includes("del-jose")){ state.added.push("del-jose"); state.rsvpManual=(state.rsvpManual||[]).filter(r=>r.id!=="mjose"); window.__mig=true; }
   ["empatun","empbacalao"].forEach(id=>{ if(!state.added.includes(id)){ state.added.push(id); if(state.sel && !state.sel.includes(id)) state.sel.push(id); window.__mig=true; } });
   ["carrilleras"].forEach(id=>{ if(!state.added.includes(id)){ state.added.push(id); if(state.sel && !state.sel.includes(id)) state.sel.push(id); window.__mig=true; } });
@@ -1200,10 +1200,12 @@ async function push(){
   writing=false; if(dirty){ dirty=false; push(); }
 }
 function goReadOnly(){ readOnly=true; setSync("ro","Solo lectura: el plan lo edita el organizador"); renderAll(); }
+let planLoaded=false;
+function hideAndres(){ if((state.added||[]).includes("del-andres")) return false; const sig=r=>(r.personas||[]).map(n=>String(n).trim().toLowerCase()).join("|"); const hit=rsvpRemote.filter(r=>sig(r)==="andrés|victoria|jorge|diego|rocío"); if(!hit.length) return false; state.rsvpHidden=state.rsvpHidden||[]; hit.forEach(r=>{ if(!state.rsvpHidden.includes(r.id)) state.rsvpHidden.push(r.id); }); state.added=(state.added||[]).concat("del-andres"); return true; }
 function applyRemote(plan){
   const active=document.activeElement;
   if(active && /INPUT|SELECT|TEXTAREA/.test(active.tagName) && !active.closest("#team .chips")){ deferred=plan; return; }
-  deferred=null; SHARED.forEach(k=>{ if(plan[k]!==undefined) state[k]=plan[k]; }); normalize();
+  deferred=null; SHARED.forEach(k=>{ if(plan[k]!==undefined) state[k]=plan[k]; }); normalize(); planLoaded=true; if(hideAndres()) window.__mig=true;
   try{ localStorage.setItem(LS, JSON.stringify(state)); }catch(e){}
   renderAll(); if(window.__mig){ window.__mig=false; save(); }
 }
@@ -1221,7 +1223,8 @@ document.addEventListener("focusout", ()=>{ setTimeout(()=>{ if(deferred && !(do
   db.collection("chat").onSnapshot(q=>{ const all=[]; q.docs.forEach(d=>{ const ms=(d.data()||{}).msgs||[]; ms.forEach(m=>all.push(Object.assign({uid:d.id},m))); if(d.id===UID) myChat=ms.map(({nombre,texto,t})=>({nombre,texto,t})); });
       CHAT=all.sort((a,b)=>(a.t||0)-(b.t||0)); renderChat(); }, ()=>{});
   if(UID){ try{ const mp=await db.doc("users/"+UID+"/polls").get(); if(mp.exists) myPolls=Object.assign({}, mp.data()); }catch(e){} }
-  db.collection("rsvp").onSnapshot(q=>{ rsvpRemote = q.docs.map(d=>Object.assign({id:d.id}, d.data())); const mine = UID ? q.docs.find(d=>d.id===UID) : null;
+  db.collection("rsvp").onSnapshot(q=>{ rsvpRemote = q.docs.map(d=>Object.assign({id:d.id}, d.data()));
+    if(planLoaded && hideAndres()){ syncGuests(); save(); } const mine = UID ? q.docs.find(d=>d.id===UID) : null;
       myDoc = mine ? mine.data() : null;
       if(myDoc && !rsvpDirty){ const ps=myDoc.personas||[]; draft={nombre:ps[0]||"", personas:ps.slice(1), mesas:myDoc.mesas||0, sillas:myDoc.sillas||0, bancos:myDoc.bancos||0, tinto:myDoc.tinto||0, blanco:myDoc.blanco||0}; }
       if(syncGuests()) renderAll(); else { renderRsvp(); renderList(); applyRO(); } },
@@ -1242,7 +1245,7 @@ document.addEventListener("focusout", ()=>{ setTimeout(()=>{ if(deferred && !(do
 // ===== Apúntate (cada cuenta guarda su inscripción) =====
 let DB=null, UID=null, rsvpRemote=[], rsvpCanWrite=false, myDoc=null, rsvpDirty=false;
 let draft={nombre:"", personas:[], mesas:0, sillas:0, bancos:0, tinto:0, blanco:0};
-function allRsvps(){ return rsvpRemote.map(r=>Object.assign({remote:true},r)).concat((state.rsvpManual||[]).map(r=>Object.assign({manual:true},r))); }
+function allRsvps(){ const hid=state.rsvpHidden||[]; return rsvpRemote.filter(r=>!hid.includes(r.id)).map(r=>Object.assign({remote:true},r)).concat((state.rsvpManual||[]).map(r=>Object.assign({manual:true},r))); }
 function rsvpTotals(){ const t={personas:0,mesas:0,sillas:0,bancos:0,tinto:0,blanco:0,fams:0}; allRsvps().forEach(r=>{ t.fams++; t.personas+=(r.personas||[]).length+(+r.extra||0); t.mesas+=+r.mesas||0; t.sillas+=+r.sillas||0; t.bancos+=+r.bancos||0; t.tinto+=+r.tinto||0; t.blanco+=+r.blanco||0; }); t.asientos=t.sillas+3*t.bancos; return t; }
 function wineGoal(k){ const v=Math.round(num((state.wineGoal||{})[k]||0)); return v>0?v:null; }
 function aportado(k){ const t=rsvpTotals(); return k==="mb_mesa"?t.mesas:k==="mb_asiento"?t.asientos:k==="dr_tinto"?t.tinto:k==="dr_branco"?t.blanco:0; }
@@ -1744,7 +1747,7 @@ document.getElementById("rCopy").onclick=()=>copyText(rsvpText(),"Copiado, ya pu
 document.getElementById("rDel").onclick=async()=>{ if(!(DB&&UID)) return; try{ await DB.doc("rsvp/"+UID).delete(); myDoc=null; draft={nombre:"",personas:[],mesas:0,sillas:0,bancos:0,tinto:0,blanco:0}; rsvpDirty=false; document.getElementById("rName").value=""; renderDraft(); document.getElementById("rMsg").textContent="Inscripción borrada."; }catch(e){ document.getElementById("rMsg").textContent="No se pudo borrar."; } };
 document.getElementById("rList").addEventListener("click", async e=>{ const b=e.target.closest("[data-rdel]"); if(!b) return; const v=b.dataset.rdel;
   if(v.startsWith("m:")){ state.rsvpManual=state.rsvpManual.filter(r=>r.id!==v.slice(2)); syncGuests(); save(); renderAll(); }
-  else if(DB){ try{ await DB.doc("rsvp/"+v.slice(2)).delete(); }catch(err){ flash("No se pudo borrar esa inscripción"); } } });
+  else { const id=v.slice(2); state.rsvpHidden=state.rsvpHidden||[]; if(!state.rsvpHidden.includes(id)) state.rsvpHidden.push(id); syncGuests(); save(); renderAll(); if(DB && id===UID){ try{ await DB.doc("rsvp/"+id).delete(); }catch(err){} } } });
 document.getElementById("rManual").addEventListener("submit", e=>{ e.preventDefault(); let extra=0; const ps=cleanNames(document.getElementById("rmName").value.split(",").map(n=>{ const m=n.match(/^(.*?)\s*\+\s*(\d+)\s*$/); if(m){ extra+=+m[2]; return m[1]; } return n; })); if(!ps.length) return;
   state.rsvpManual.push({id:"m"+Date.now().toString(36), personas:ps, extra, mesas:Math.round(num(document.getElementById("rmMesas").value)), sillas:Math.round(num(document.getElementById("rmSillas").value)), bancos:Math.round(num(document.getElementById("rmBancos").value)), tinto:Math.round(num(document.getElementById("rmTinto").value)), blanco:Math.round(num(document.getElementById("rmBlanco").value))});
   ["rmName","rmMesas","rmSillas","rmBancos","rmTinto","rmBlanco"].forEach(id=>document.getElementById(id).value=""); syncGuests(); save(); renderAll(); });
