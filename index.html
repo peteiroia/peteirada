@@ -17,7 +17,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>window.PETEIRADA_FIREBASE = {"apiKey":"AIzaSyC4NSC0OmccfTWYhtx0CA1hTLd-nA58FU4","authDomain":"peteirada.firebaseapp.com","projectId":"peteirada","storageBucket":"peteirada.firebasestorage.app","messagingSenderId":"69304947720","appId":"1:69304947720:web:69d54c0917199898cb2dbd"};</script>
-<script>(function(){ var BUILD="20261216231935";
+<script>(function(){ var BUILD="20261216232157";
   function check(){ try{ fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){ return r.ok?r.text():""; }).then(function(v){ v=(v||"").trim(); if(!v||v===BUILD) return; var u=new URL(location.href); if(u.searchParams.get("v")===v) return; u.searchParams.set("v",v); location.replace(u.toString()); }).catch(function(){}); }catch(e){} }
   check(); document.addEventListener("visibilitychange",function(){ if(document.visibilityState==="visible") check(); });
 })();</script>
@@ -913,15 +913,16 @@ const DISHES = [
   steps:["Abre los croissants por un lado sin llegar a partirlos del todo.","Mete en cada uno media loncha de jamón y media de queso, dobladas para que quepan.","Colócalos en bandejas y guárdalos tapados en la nevera hasta servir.","Si os gustan calentitos, mételos 3-4 minutos en el horno a 180 °C justo antes de sacarlos, para que el queso se funda un poco."],
   tip:"Rellenadlos como mucho 2 horas antes para que no se ablanden."},
 
- {id:"volovanes",c:"entrantes",name:"Volovanes de camarones",chic:"Volovanes de camarones con mayonesa casera de lima",time:"30 min",
+ {id:"volovanes",c:"entrantes",name:"Volovanes de camarones y piquillo",chic:"Volovanes de camarones y pimiento del piquillo con mayonesa casera de lima",time:"30 min",
   ings:[
    {k:"volovan",n:"Volovanes de hojaldre (ya hechos)",q:4,u:"ud",s:"Panadería y masas"},
    {k:"camarones",n:"Camarones cocidos (o gamba pequeña pelada)",q:0.12,u:"kg",s:"Pescadería y conservas"},
    {k:"huevomayo",n:"Huevo para la mayonesa",q:0.25,u:"ud",s:"Huevos"},
    {k:"aceitegirasol",n:"Aceite de girasol (mayonesa)",q:0.05,u:"L",s:"Despensa"},
+   {k:"piquillo",n:"Pimientos del piquillo (lata)",q:0.2,u:"latas",s:"Despensa"},
    {k:"lima",n:"Limas",q:0.5,u:"ud",s:"Frutería"},
    {k:"cebollino",n:"Cebollino",q:0.08,u:"manojo",s:"Frutería"}],
-  steps:["Si los camarones vienen con cáscara, pélalos (guarda unos pocos enteros para decorar). Sécalos bien con papel de cocina.","Mayonesa casera de lima: en el vaso de la batidora pon el huevo, una pizca de sal y el zumo de media lima. Bate sin mover el brazo mientras echas el aceite de girasol en hilo, y súbelo poco a poco cuando empiece a espesar.","Ralla por encima la piel de la lima (solo la parte verde) y mezcla. Prueba y ajusta de sal o de lima.","Mezcla los camarones con la mayonesa justo para ligarlos y guárdalo en la nevera.","Ya en el garaje, rellena los volovanes en el último momento para que el hojaldre no se ablande, y termina con cebollino picado y un camarón entero encima."],
+  steps:["Si los camarones vienen con cáscara, pélalos (guarda unos pocos enteros para decorar). Sécalos bien con papel de cocina.","Mayonesa casera de lima: en el vaso de la batidora pon el huevo, una pizca de sal y el zumo de media lima. Bate sin mover el brazo mientras echas el aceite de girasol en hilo, y súbelo poco a poco cuando empiece a espesar.","Ralla por encima la piel de la lima (solo la parte verde) y mezcla. Prueba y ajusta de sal o de lima.","Escurre los pimientos del piquillo y córtalos en tiras finas; reserva unas cuantas para decorar y pica el resto.","Mezcla los camarones y el piquillo picado con la mayonesa justo para ligarlos y guárdalo en la nevera.","Ya en el garaje, rellena los volovanes en el último momento para que el hojaldre no se ablande, y termina con una tira de piquillo, cebollino picado y un camarón entero encima."],
   tip:"La mayonesa con huevo crudo, siempre del día y en frío hasta servirla. Los volovanes, rellenos como mucho media hora antes."},
 
  {id:"tosta",c:"entrantes",name:"Tosta mariñeira",chic:"Tosta mariñeira de queso crema y anchoa",time:"20 min",
