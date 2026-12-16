@@ -17,7 +17,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>window.PETEIRADA_FIREBASE = {"apiKey":"AIzaSyC4NSC0OmccfTWYhtx0CA1hTLd-nA58FU4","authDomain":"peteirada.firebaseapp.com","projectId":"peteirada","storageBucket":"peteirada.firebasestorage.app","messagingSenderId":"69304947720","appId":"1:69304947720:web:69d54c0917199898cb2dbd"};</script>
-<script>(function(){ var BUILD="20261216231021";
+<script>(function(){ var BUILD="20261216231829";
   function check(){ try{ fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){ return r.ok?r.text():""; }).then(function(v){ v=(v||"").trim(); if(!v||v===BUILD) return; var u=new URL(location.href); if(u.searchParams.get("v")===v) return; u.searchParams.set("v",v); location.replace(u.toString()); }).catch(function(){}); }catch(e){} }
   check(); document.addEventListener("visibilitychange",function(){ if(document.visibilityState==="visible") check(); });
 })();</script>
@@ -905,14 +905,34 @@ const DISHES = [
   steps:["Cuece los huevos 10-11 minutos desde que hierva el agua y enfríalos en agua con hielo.","Pélalos, córtalos por la mitad a lo largo y saca las yemas.","Haz la mayonesa casera: en el vaso de la batidora pon el huevo, una pizca de sal, unas gotas de limón y el aceite. Mete el brazo hasta el fondo, bate sin moverlo hasta que espese y luego súbelo despacio.","Reserva un mejillón por cada mitad. Pica el resto con la cebolleta y mézclalos con las yemas, la mayonesa casera y un chorrito del escabeche de las latas.","Rellena las claras con manga pastelera.","Justo antes de servir, corona cada mitad con un mejillón, una pizca de pimentón y cebollino picado."],
   tip:"Los huevos con unos días en la nevera se pelan mucho mejor. Cuece y rellena el día antes y pon el mejillón al montar."},
 
- {id:"croissant",c:"entrantes",name:"Croissant relleno de queso crema y salmón",chic:"Mini croissant de mantequilla con salmón ahumado y crema de queso",time:"El mismo día · 30 min",
+ {id:"croissant",c:"entrantes",name:"Mini croissant de jamón y queso",chic:"Mini croissant de mantequilla relleno de jamón y queso",time:"El mismo día · 30 min",
   ings:[
    {k:"minicroissant",n:"Mini croissants de mantequilla",q:6,u:"ud",s:"Panadería y masas"},
-   {k:"salmon",n:"Salmón ahumado",q:80,u:"g",s:"Pescadería y conservas"},
-   {k:"quesocrema",n:"Queso crema",q:70,u:"g",s:"Quesos y lácteos"},
-   {k:"limon",n:"Limones",q:0.1,u:"ud",s:"Frutería"}],
-  steps:["Mezcla el queso crema con unas gotas de limón y una pizca de pimienta.","Abre los croissants por un lado sin llegar a partirlos del todo.","Unta el interior con la crema de queso y mete una loncha de salmón doblada.","Colócalos en bandejas y guárdalos tapados en la nevera hasta servir."],
-  tip:"Si los calentáis 3 minutos en el horno antes de rellenar, quedan más crujientes. Rellenarlos como mucho 2 horas antes para que no se ablanden. En el vídeo llevan pepino: nosotros los hacemos sin pepino."},
+   {k:"jamoncocido",n:"Jamón cocido en lonchas",q:90,u:"g",s:"Carnicería"},
+   {k:"quesolonchas",n:"Queso en lonchas (tierno o de barra)",q:90,u:"g",s:"Quesos y lácteos"}],
+  steps:["Abre los croissants por un lado sin llegar a partirlos del todo.","Mete en cada uno media loncha de jamón y media de queso, dobladas para que quepan.","Colócalos en bandejas y guárdalos tapados en la nevera hasta servir.","Si os gustan calentitos, mételos 3-4 minutos en el horno a 180 °C justo antes de sacarlos, para que el queso se funda un poco."],
+  tip:"Rellenadlos como mucho 2 horas antes para que no se ablanden."},
+
+ {id:"volovanes",c:"entrantes",name:"Volovanes de camarones",chic:"Volovanes de camarones con mayonesa casera de lima",time:"30 min",
+  ings:[
+   {k:"volovan",n:"Volovanes de hojaldre (ya hechos)",q:4,u:"ud",s:"Panadería y masas"},
+   {k:"camarones",n:"Camarones cocidos (o gamba pequeña pelada)",q:0.12,u:"kg",s:"Pescadería y conservas"},
+   {k:"huevomayo",n:"Huevo para la mayonesa",q:0.25,u:"ud",s:"Huevos"},
+   {k:"aceitegirasol",n:"Aceite de girasol (mayonesa)",q:0.05,u:"L",s:"Despensa"},
+   {k:"lima",n:"Limas",q:0.5,u:"ud",s:"Frutería"},
+   {k:"cebollino",n:"Cebollino",q:0.08,u:"manojo",s:"Frutería"}],
+  steps:["Si los camarones vienen con cáscara, pélalos (guarda unos pocos enteros para decorar). Sécalos bien con papel de cocina.","Mayonesa casera de lima: en el vaso de la batidora pon el huevo, una pizca de sal y el zumo de media lima. Bate sin mover el brazo mientras echas el aceite de girasol en hilo, y súbelo poco a poco cuando empiece a espesar.","Ralla por encima la piel de la lima (solo la parte verde) y mezcla. Prueba y ajusta de sal o de lima.","Mezcla los camarones con la mayonesa justo para ligarlos y guárdalo en la nevera.","Ya en el garaje, rellena los volovanes en el último momento para que el hojaldre no se ablande, y termina con cebollino picado y un camarón entero encima."],
+  tip:"La mayonesa con huevo crudo, siempre del día y en frío hasta servirla. Los volovanes, rellenos como mucho media hora antes."},
+
+ {id:"tosta",c:"entrantes",name:"Tosta mariñeira",chic:"Tosta mariñeira de queso crema y anchoa",time:"20 min",
+  ings:[
+   {k:"pantosta",n:"Pan de cristal o baguette para tostas",q:0.4,u:"barras",s:"Panadería y masas"},
+   {k:"quesocrema",n:"Queso crema",q:80,u:"g",s:"Quesos y lácteos"},
+   {k:"anchoa",n:"Anchoas en aceite",q:0.5,u:"latas",s:"Pescadería y conservas"},
+   {k:"aceite",n:"Aceite de oliva virgen extra",q:0.02,u:"L",s:"Despensa"},
+   {k:"cebollino",n:"Cebollino",q:0.05,u:"manojo",s:"Frutería"}],
+  steps:["Corta el pan en rebanadas de un dedo de grosor, un poco en diagonal. Cuenta una o dos tostas por persona.","Úntalas con un hilo de aceite de oliva y tuéstalas en el horno a 200 °C unos 5 minutos, hasta que estén doradas y crujientes. Déjalas enfriar.","Unta cada tosta con una buena capa de queso crema.","Escurre las anchoas y pon una o dos encima de cada tosta.","Termina con cebollino picado y un hilo fino de aceite. Montadlas poco antes de servir para que el pan siga crujiente."],
+  tip:"Las tostas se pueden tostar la víspera y guardar en una lata; el día de la cena solo hay que untarlas y montarlas."},
 
  {id:"empatun",c:"entrantes",name:"Empanada de atún",chic:"Empanada gallega de atún, con sofrito de cebolla y pimiento",time:"1 h 45 min (con reposo)",
   ings:[
@@ -923,7 +943,7 @@ const DISHES = [
    {k:"pimrojo",n:"Pimientos rojos",q:0.33,u:"ud",s:"Frutería"},
    {k:"pimverde",n:"Pimientos verdes",q:0.33,u:"ud",s:"Frutería"},
    {k:"tomate",n:"Tomate frito",q:70,u:"g",s:"Despensa"},
-   {k:"atunemp",n:"Atún en aceite",q:130,u:"g",s:"Despensa"},
+   {k:"atunemp",n:"Atún en aceite",q:130,u:"g",s:"Pescadería y conservas"},
    {k:"huevo",n:"Huevos",q:1,u:"ud",s:"Huevos"},
    {k:"pimdulce",n:"Pimentón dulce",q:1,u:"bote",s:"Despensa",fixed:true}],
   steps:["Masa: por cada empanada disuelve una pastilla de levadura en 200 ml de agua tibia, mézclala con 500 g de harina, una pizca de sal y un buen chorro del aceite del sofrito. Amasa 10 minutos y déjala reposar tapada 1 hora.","Relleno: pocha a fuego lento la cebolla y los pimientos en tiras con aceite, unos 25-30 minutos. Al final añade el tomate frito y una cucharadita de pimentón.","Escurre el atún y mézclalo con el sofrito y con los huevos cocidos picados (deja uno crudo por empanada para pintar).","Unta la bandeja del horno con aceite del sofrito, estira la mitad de la masa muy fina, reparte el relleno y tápalo con la otra mitad. Sella los bordes con un repulgo y haz un agujero en el centro.","Pinta con huevo batido y hornea a 190 °C unos 35-40 minutos, hasta que esté bien dorada."],
@@ -934,7 +954,7 @@ const DISHES = [
    {k:"harinaemp",n:"Harina de trigo (masa de empanada)",q:0.17,u:"kg",s:"Despensa"},
    {k:"levadura",n:"Levadura fresca (pastillas de 25 g)",q:0.3,u:"ud",s:"Despensa"},
    {k:"aceite",n:"Aceite de oliva virgen extra",q:0.05,u:"L",s:"Despensa"},
-   {k:"bacalaoemp",n:"Bacalao desalado (desmigado o en lomos)",q:0.13,u:"kg",s:"Pescadería"},
+   {k:"bacalaoemp",n:"Bacalao desalado (desmigado o en lomos)",q:0.13,u:"kg",s:"Pescadería y conservas"},
    {k:"cebolla",n:"Cebollas",q:1.3,u:"ud",s:"Frutería"},
    {k:"pimrojo",n:"Pimientos rojos",q:0.33,u:"ud",s:"Frutería"},
    {k:"huevo",n:"Huevos (para pintar)",q:0.33,u:"ud",s:"Huevos"},
@@ -1151,7 +1171,7 @@ const TASKS = [
  {id:"hojaldre",d:"2026-12-19",t:"Mañana",title:"Montar los rectángulos de hojaldre y dejarlos en la nevera",dish:"hojaldre"},
  {id:"chorizos",d:"2026-12-19",t:"Tarde",title:"Guisar los chorizos al vino",dish:"chorizos"},
  {id:"bebidas",d:"2026-12-19",t:"Tarde",title:"Poner las bebidas a enfriar con hielo"},
- {id:"croissant",d:"2026-12-19",t:"Tarde",title:"Rellenar los croissants (como mucho 2 h antes)",dish:"croissant"},
+ {id:"croissant",d:"2026-12-19",t:"Tarde",title:"Rellenar los croissants de jamón y queso (como mucho 2 h antes)",dish:"croissant"},
  {id:"fruta",d:"2026-12-19",t:"Tarde",title:"Montar las brochetas de fruta (como mucho 3 h antes)",dish:"fruta"},
  {id:"quesos",d:"2026-12-19",t:"Tarde",title:"Sacar los quesos 1 h antes y montar las tablas",dish:"quesos"},
  {id:"calentar",d:"2026-12-19",t:"Cena",title:"Hornear los hojaldres y calentar los platos calientes en su caldo",cond:()=>["hojaldre","caldeiro","carrilleras","lacon","chorizos"].some(id=>state.sel.includes(id))},
@@ -1159,7 +1179,7 @@ const TASKS = [
  {id:"cafe",d:"2026-12-19",t:"Sobremesa",title:"Preparar el café de pota descafeinado",dish:"cafe"},
  {id:"queimada",d:"2026-12-19",t:"Sobremesa",title:"Queimada y conxuro",dish:"queimada"}
 ];
-const DEFAULT_VIDEOS = {huevos:"https://youtube.com/shorts/DTqcpBCSxhk", croissant:"https://youtube.com/shorts/bfxTcfU_-xc", hojaldre:"https://youtube.com/shorts/exZhUA5spTQ", chorizos:"https://youtube.com/shorts/mZlsV7bUdTM", caldeiro:"https://youtube.com/shorts/00YJFwrSce8", quesos:"https://youtube.com/shorts/FJOLBfS40XA", fruta:"https://youtube.com/shorts/V0QfQA9ARec", larpeira:"https://youtube.com/shorts/NLHTdjjd_1c", postres:"https://youtube.com/shorts/aUJ4lfXpd60", cafe:"https://youtube.com/shorts/MdLuZb3gj9Y", queimada:"https://youtube.com/shorts/N3cO80UNoV8"};
+const DEFAULT_VIDEOS = {huevos:"https://youtube.com/shorts/DTqcpBCSxhk", hojaldre:"https://youtube.com/shorts/exZhUA5spTQ", chorizos:"https://youtube.com/shorts/mZlsV7bUdTM", caldeiro:"https://youtube.com/shorts/00YJFwrSce8", quesos:"https://youtube.com/shorts/FJOLBfS40XA", fruta:"https://youtube.com/shorts/V0QfQA9ARec", larpeira:"https://youtube.com/shorts/NLHTdjjd_1c", postres:"https://youtube.com/shorts/aUJ4lfXpd60", cafe:"https://youtube.com/shorts/MdLuZb3gj9Y", queimada:"https://youtube.com/shorts/N3cO80UNoV8"};
 const LS = "peteirada-2026-v3";
 const SHARED = ["rsvpHidden","added","chatHidden","videos","base","wineGoal","show","welcome","autoGuests","testUrl","rsvpManual","guests","sel","done","stock","ov","custom","fruits","drinks","menaje","people","who","enc","encDone","mob","eq","eqCustom","tasks","taskCustom","pinHash"];
 let state = {guests:50, sel:DISHES.map(d=>d.id), done:[], stock:{}, ov:{}, custom:{},
@@ -1174,7 +1194,8 @@ function normalize(){
   if(!state.added.includes("luis-mob")){ state.added.push("luis-mob"); const L=(state.rsvpManual||[]).find(r=>r.id==="mluis"); if(L){ L.mesas=1; L.bancos=2; } window.__mig=true; }
   if(!state.added.includes("seed-jose")){ state.added.push("seed-jose"); state.rsvpManual=state.rsvpManual||[]; state.rsvpManual=state.rsvpManual.filter(r=>r.id!=="mjose"); state.rsvpManual.push({id:"mjose",personas:["Jose"],extra:5,mesas:0,sillas:0,bancos:0,tinto:0,blanco:0}); window.__mig=true; }
   if(!state.added.includes("del-jose")){ state.added.push("del-jose"); state.rsvpManual=(state.rsvpManual||[]).filter(r=>r.id!=="mjose"); window.__mig=true; }
-  ["empatun","empbacalao"].forEach(id=>{ if(!state.added.includes(id)){ state.added.push(id); if(state.sel && !state.sel.includes(id)) state.sel.push(id); window.__mig=true; } });
+  if(state.videos && state.videos.croissant==="https://youtube.com/shorts/bfxTcfU_-xc") delete state.videos.croissant;
+  ["volovanes","tosta","empatun","empbacalao"].forEach(id=>{ if(!state.added.includes(id)){ state.added.push(id); if(state.sel && !state.sel.includes(id)) state.sel.push(id); window.__mig=true; } });
   ["carrilleras"].forEach(id=>{ if(!state.added.includes(id)){ state.added.push(id); if(state.sel && !state.sel.includes(id)) state.sel.push(id); window.__mig=true; } });
   DRINKS.forEach(d=>{ if(!state.drinks[d.k]) state.drinks[d.k]={on:!d.off,pp:d.pp}; });
   MENAJE.forEach(m=>{ if(!state.menaje[m.k]) state.menaje[m.k]={on:true,pp:m.pp}; });
